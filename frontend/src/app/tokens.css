@@ -1,0 +1,13 @@
+/* Design tokens from the Stitch desktop design system. Use these, never raw hex. */
+:root {
+  --bg: #FAF7F2; --surface: #FFFFFF; --surface-pressed: #F2EDE4;
+  --text: #1C2321; --text-muted: #4A5551;
+  --primary: #17565C; --primary-pressed: #114146; --on-primary: #FFFFFF;
+  --emergency: #A8261D; --emergency-pressed: #871E17; --on-emergency: #FFFFFF;
+  --warning: #FCEFD2; --on-warning: #6B4300;
+  --verified: #E3F0E7; --on-verified: #1D5C3A;
+  --info: #EAF1F6; --on-info: #1C2321;
+  --outline: #5F6965; --divider: #E4DED3;
+  --radius-sm: 6px; --radius: 10px; --radius-lg: 14px;
+  --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px; --space-5: 48px;
+}

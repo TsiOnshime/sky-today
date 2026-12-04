@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky Today — PIN Dialog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FAF7F2',
+        'surface': '#FFFFFF',
+        'surface-pressed': '#F2EDE4',
+        'on-surface': '#1C2321',
+        'on-surface-variant': '#4A5551',
+        'primary': '#17565C',
+        'primary-pressed': '#114146',
+        'on-primary': '#FFFFFF',
+        'emergency': '#A8261D',
+        'emergency-pressed': '#871E17',
+        'on-emergency': '#FFFFFF',
+        'warning': '#FCEFD2',
+        'on-warning': '#6B4300',
+        'verified': '#E3F0E7',
+        'on-verified': '#1D5C3A',
+        'info': '#EAF1F6',
+        'on-info': '#1C2321',
+        'outline': '#5F6965',
+        'outline-variant': '#E4DED3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '8px',
+        'gutter-sm': '16px',
+        'gutter-md': '24px',
+        'gutter-lg': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&amp;family=Noto+Sans+Ethiopic:wght@400;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    body { font-family: 'Noto Sans', 'Noto Sans Ethiopic', sans-serif; }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+  <div class="min-h-[1024px] flex items-center justify-center p-gutter-sm bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Small centred PIN dialog (neutral wording, no error message for wrong PIN) -->
+    <div role="dialog" aria-modal="true" aria-labelledby="pin-dialog-title" class="w-full max-w-[420px] bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+      <div role="tablist" aria-label="PIN mode" class="grid grid-cols-3 gap-gutter-xs">
+        <button type="button" role="tab" aria-selected="false" data-mode="set" class="pin-tab min-h-[48px] rounded bg-surface border border-outline text-on-surface hover:bg-surface-pressed px-2 py-2 font-label text-label-sm focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-sm">Set</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-mode="confirm" class="pin-tab min-h-[48px] rounded bg-surface border border-outline text-on-surface hover:bg-surface-pressed px-2 py-2 font-label text-label-sm focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-sm">Confirm</span>
+        </button>
+        <button type="button" role="tab" aria-selected="true" data-mode="enter" class="pin-tab min-h-[48px] rounded bg-info border-2 border-primary text-on-info px-2 py-2 font-label text-label-sm focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-sm">Enter</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <h1 id="pin-dialog-title" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Enter 4-digit code</h1>
+        <p id="pin-dialog-sub" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          Type or select 4 numbers to continue.
+        </p>
+      </div>
+
+      <div aria-label="PIN digits" class="bg-background border border-outline-variant rounded p-gutter-sm flex items-center justify-center gap-gutter-sm">
+        <span class="pin-dot w-4 h-4 rounded-full bg-primary border-2 border-primary inline-block"></span>
+        <span class="pin-dot w-4 h-4 rounded-full bg-primary border-2 border-primary inline-block"></span>
+        <span class="pin-dot w-4 h-4 rounded-full bg-surface border-2 border-outline inline-block"></span>
+        <span class="pin-dot w-4 h-4 rounded-full bg-surface border-2 border-outline inline-block"></span>
+      </div>
+
+      <div role="group" aria-label="Keypad" class="grid grid-cols-3 gap-gutter-xs">
+        <button type="button" data-digit="1" class="pin-key min-h-[48px] rounded bg-surface border border-outline hover:bg-surface-pressed font-title text-title-md tabular-nums focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2"><span data-design-text-token="title-md">1</span></button>
+        <button type="button" data-digit="2" class="pin-key min-h-[48px] rounded bg-surface border border-outline hover:bg-surface-pressed font-title text-title-md tabular-nums focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2"><span data-design-text-token="title-md">2</span></button>
+        <button type="button" data-digit="3" class="pin-key min-h-[48px] rounded bg-surface border border-outline hover:bg-surface-pressed font-title text-title-md tabular-nums focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2"><span data-design-text-token="title-md">3</span></button>
+        <button type="button" data-digit="4" class="pin-key min-h-[48px] rounded bg-surface border border-outline hover:bg-surface-pressed font-title text-title-md tabular-nums focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2"><span data-design-text-token="title-md">4</span></button>
+        <button type="button" data-digit="5" class="pin-key min-h-[48px] rounded bg-surface border border-outline hover:bg-surface-pressed font-title text-title-md tabular-nums focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2"><span data-design-text-token="title-md">5</span></button>
+        <button type="button" data-digit="6" class="pin-key min-h-[48px] rounded bg-surface border border-outline hover:bg-surface-pressed font-title text-title-md tabular-nums focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2"><span data-design-text-token="title-md">6</span></button>
+        <button type="button" data-digit="7" class="pin-key min-h-[48px] rounded bg-surface border border-outline hover:bg-surface-pressed font-title text-title-md tabular-nums focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2"><span data-design-text-token="title-md">7</span></button>
+        <button type="button" data-digit="8" class="pin-key min-h-[48px] rounded bg-surface border border-outline hover:bg-surface-pressed font-title text-title-md tabular-nums focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2"><span data-design-text-token="title-md">8</span></button>
+        <button type="button" data-digit="9" class="pin-key min-h-[48px] rounded bg-surface border border-outline hover:bg-surface-pressed font-title text-title-md tabular-nums focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2"><span data-design-text-token="title-md">9</span></button>
+        <button type="button" id="pin-clear" class="min-h-[48px] rounded bg-surface border border-outline hover:bg-surface-pressed font-label text-label-sm focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2"><span data-design-text-token="label-sm">Clear</span></button>
+        <button type="button" data-digit="0" class="pin-key min-h-[48px] rounded bg-surface border border-outline hover:bg-surface-pressed font-title text-title-md tabular-nums focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2"><span data-design-text-token="title-md">0</span></button>
+        <button type="button" id="pin-back" class="min-h-[48px] rounded bg-surface border border-outline hover:bg-surface-pressed font-label text-label-sm focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2"><span data-design-text-token="label-sm">Back</span></button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-xs">
+        <a href="../web-weather-home/WebWeatherHome.html" class="min-h-[48px] rounded bg-surface border border-outline text-on-surface hover:bg-surface-pressed flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2">
+          <i class="ph ph-x text-[24px] shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Cancel</span>
+        </a>
+        <a href="../web-language/WebLanguage.html" class="min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-pressed flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2">
+          <i class="ph ph-arrow-right text-[24px] shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Continue</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+
+</body></html>

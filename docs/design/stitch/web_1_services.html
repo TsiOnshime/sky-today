@@ -1,0 +1,504 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky Today — Support Services</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FAF7F2',
+        'surface': '#FFFFFF',
+        'surface-pressed': '#F2EDE4',
+        'on-surface': '#1C2321',
+        'on-surface-variant': '#4A5551',
+        'primary': '#17565C',
+        'primary-pressed': '#114146',
+        'on-primary': '#FFFFFF',
+        'emergency': '#A8261D',
+        'emergency-pressed': '#871E17',
+        'on-emergency': '#FFFFFF',
+        'warning': '#FCEFD2',
+        'on-warning': '#6B4300',
+        'verified': '#E3F0E7',
+        'on-verified': '#1D5C3A',
+        'info': '#EAF1F6',
+        'on-info': '#1C2321',
+        'outline': '#5F6965',
+        'outline-variant': '#E4DED3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '8px',
+        'gutter-sm': '16px',
+        'gutter-md': '24px',
+        'gutter-lg': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&amp;family=Noto+Sans+Ethiopic:wght@400;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    body { font-family: 'Noto Sans', 'Noto Sans Ethiopic', sans-serif; }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed top safety bar -->
+    <header aria-label="Safety bar" class="sticky top-0 z-20 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1120px] mx-auto px-gutter-sm sm:px-page-margin py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <i class="ph ph-shield-check text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Nothing is saved on this device</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">· Press Esc twice to exit</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <a href="../web-pin-dialog/WebPinDialog.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2 inline-flex items-center gap-1.5">
+            <i class="ph ph-lock text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Lock</span>
+          </a>
+          <a href="../web-weather-home/WebWeatherHome.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2 inline-flex items-center gap-1.5">
+            <i class="ph ph-trash text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Delete everything</span>
+          </a>
+          <a href="../web-weather-home/WebWeatherHome.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-on-surface text-surface hover:bg-primary-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2 inline-flex items-center gap-1.5">
+            <i class="ph ph-eye-slash text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Quick exit</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[1120px] w-full mx-auto px-gutter-sm sm:px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Page header row -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Support services</h1>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">SYNTHETIC sample data · Addis Ababa</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" aria-pressed="false" class="min-h-[48px] px-gutter-sm py-2 rounded bg-info text-on-info border border-outline hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2 inline-flex items-center gap-1.5">
+            <i class="ph ph-speaker-high text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Listen</span>
+          </button>
+          <a href="../web-consent/WebConsent.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-primary text-on-primary hover:bg-primary-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2 inline-flex items-center gap-1.5">
+            <i class="ph ph-note-pencil text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Prepare a summary</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Two-column layout: Left filters + national helplines, Right service rows -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+
+        <!-- Left column -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-sm">
+          <!-- Filters -->
+          <section aria-label="Filter services" class="bg-surface border border-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Filter results</h2>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Service type</span>
+              <div class="grid grid-cols-2 gap-gutter-xs" id="type-filters">
+                <button type="button" data-filter="all" aria-pressed="true" class="filter-btn min-h-[48px] px-3 py-2 rounded bg-info border-2 border-primary text-on-info focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary inline-flex items-center justify-center gap-1.5">
+                  <i class="ph-fill ph-check-circle text-[20px] text-primary shrink-0" aria-hidden="true"></i>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">All types</span>
+                </button>
+                <button type="button" data-filter="safe-place" aria-pressed="false" class="filter-btn min-h-[48px] px-3 py-2 rounded bg-surface border border-outline text-on-surface hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary inline-flex items-center justify-center">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Safe place</span>
+                </button>
+                <button type="button" data-filter="medical" aria-pressed="false" class="filter-btn min-h-[48px] px-3 py-2 rounded bg-surface border border-outline text-on-surface hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary inline-flex items-center justify-center">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Medical</span>
+                </button>
+                <button type="button" data-filter="legal" aria-pressed="false" class="filter-btn min-h-[48px] px-3 py-2 rounded bg-surface border border-outline text-on-surface hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary inline-flex items-center justify-center">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Legal</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Open now toggle -->
+            <div class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline flex items-center justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Open now</span>
+              <button type="button" id="open-now-toggle" role="switch" aria-checked="false" aria-label="Open now" class="w-[52px] h-[32px] rounded-full bg-surface border-2 border-outline p-0.5 flex items-center justify-start shrink-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary">
+                <span class="w-6 h-6 rounded-full bg-outline block"></span>
+              </button>
+            </div>
+
+            <!-- I am helping someone else toggle -->
+            <div class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline flex items-center justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">I am helping someone else</span>
+              <button type="button" id="helping-other-toggle" role="switch" aria-checked="false" aria-label="I am helping someone else" class="w-[52px] h-[32px] rounded-full bg-surface border-2 border-outline p-0.5 flex items-center justify-start shrink-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary">
+                <span class="w-6 h-6 rounded-full bg-outline block"></span>
+              </button>
+            </div>
+
+            <!-- Directory state switcher for empty / offline states -->
+            <div class="pt-gutter-xs border-t border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Preview state</span>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" data-view-state="results" class="state-btn min-h-[48px] px-3 py-2 rounded bg-info border-2 border-primary text-on-info focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Matches</span>
+                </button>
+                <button type="button" data-view-state="empty" class="state-btn min-h-[48px] px-3 py-2 rounded bg-surface border border-outline text-on-surface hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">No service</span>
+                </button>
+                <button type="button" data-view-state="offline" class="state-btn min-h-[48px] px-3 py-2 rounded bg-surface border border-outline text-on-surface hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Offline</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- National helplines -->
+          <section aria-label="National helplines" class="bg-surface border border-outline rounded-lg p-gutter-sm flex flex-col gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">National helplines</h2>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">SYNTHETIC · Call from a phone</span>
+            </div>
+
+            <div class="rounded bg-emergency text-on-emergency p-gutter-sm flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">National Women Helpline</span>
+                <i class="ph ph-phone text-[24px] shrink-0" aria-hidden="true"></i>
+              </div>
+              <span class="font-title text-title-lg tabular-nums" data-design-text-token="title-lg">7711</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Open 24 hours · Free · Amharic, Afaan Oromoo, Tigrigna</span>
+            </div>
+
+            <div class="rounded bg-info text-on-info border border-outline p-gutter-sm flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-info" data-design-text-token="label-sm">Police emergency</span>
+                <i class="ph ph-siren text-[24px] text-emergency shrink-0" aria-hidden="true"></i>
+              </div>
+              <span class="font-title text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">991</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Open 24 hours · Free from any phone</span>
+            </div>
+          </section>
+        </aside>
+
+        <!-- Right column -->
+        <section aria-label="Matching services" class="lg:col-span-8 flex flex-col gap-gutter-sm">
+          <!-- Call & map history warning -->
+          <div role="region" aria-label="History warning" class="bg-warning text-on-warning border border-outline rounded-lg p-gutter-sm flex items-start gap-gutter-xs">
+            <i class="ph ph-warning text-[24px] shrink-0 mt-0.5" aria-hidden="true"></i>
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-label text-label-lg text-on-warning" data-design-text-token="label-lg">Call and map history warning</h2>
+              <p class="font-body text-body-sm text-on-warning" data-design-text-token="body-sm">
+                Phone calls and map searches for directions may stay in your browser or phone history.
+              </p>
+            </div>
+          </div>
+
+          <!-- Service rows -->
+          <div id="services-list" class="flex flex-col gap-gutter-sm">
+            <!-- Service Row 1 -->
+            <article data-type="safe-place" data-open="true" class="service-card bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-verified text-on-verified">
+                    <i class="ph-fill ph-seal-check text-[20px] shrink-0" aria-hidden="true"></i>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Verified 15 Nov 2026</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-info text-on-info">
+                    <i class="ph ph-house text-[20px] text-primary shrink-0" aria-hidden="true"></i>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Safe place</span>
+                  </span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">SYNTHETIC</span>
+              </div>
+
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Bole Safe Shelter</h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs text-on-surface-variant">
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Address: Bole Sub-City, Woreda 03, Addis Ababa</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Hours: Open 24 hours</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Cost: Free</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Languages: Amharic, Afaan Oromoo</span>
+                <span class="font-body text-body-sm sm:col-span-2" data-design-text-token="body-sm">Accessibility: Step-free ground floor entrance</span>
+              </div>
+
+              <div class="pt-gutter-xs border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Call from a phone</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">011 000 0001</span>
+                </div>
+                <button type="button" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary inline-flex items-center gap-1.5">
+                  <i class="ph ph-map-pin text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Directions</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Service Row 2 -->
+            <article data-type="medical" data-open="true" class="service-card bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-verified text-on-verified">
+                    <i class="ph-fill ph-seal-check text-[20px] shrink-0" aria-hidden="true"></i>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Verified 12 Nov 2026</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-info text-on-info">
+                    <i class="ph ph-first-aid text-[20px] text-primary shrink-0" aria-hidden="true"></i>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Medical</span>
+                  </span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">SYNTHETIC</span>
+              </div>
+
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Tikur Anbessa One-Stop Clinic</h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs text-on-surface-variant">
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Address: Lideta Sub-City, Churchill Ave, Addis Ababa</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Hours: Mon–Sun, 08:00–20:00</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Cost: Free</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Languages: Amharic, Afaan Oromoo, Tigrigna</span>
+                <span class="font-body text-body-sm sm:col-span-2" data-design-text-token="body-sm">Accessibility: Private entrance, wheelchair access</span>
+              </div>
+
+              <div class="pt-gutter-xs border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Call from a phone</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">011 000 0042</span>
+                </div>
+                <button type="button" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary inline-flex items-center gap-1.5">
+                  <i class="ph ph-map-pin text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Directions</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Service Row 3 (Confirm by phone before you travel) -->
+            <article data-type="legal" data-open="false" class="service-card bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-warning text-on-warning">
+                    <i class="ph ph-phone-call text-[20px] shrink-0" aria-hidden="true"></i>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Confirm by phone before you travel</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-info text-on-info">
+                    <i class="ph ph-scales text-[20px] text-primary shrink-0" aria-hidden="true"></i>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Legal</span>
+                  </span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">SYNTHETIC</span>
+              </div>
+
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ethiopian Women Lawyers Aid Desk</h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs text-on-surface-variant">
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Address: Kirkos Sub-City, Woreda 08, Addis Ababa</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Hours: Mon–Fri, 08:30–17:00</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Cost: Free</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Languages: Amharic, English</span>
+                <span class="font-body text-body-sm sm:col-span-2" data-design-text-token="body-sm">Accessibility: Ground floor office, audio support</span>
+              </div>
+
+              <div class="pt-gutter-xs border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Call from a phone</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">011 000 0088</span>
+                </div>
+                <button type="button" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary inline-flex items-center gap-1.5">
+                  <i class="ph ph-map-pin text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Directions</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Empty state (no service in this region) -->
+          <div id="empty-state" class="hidden bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start gap-gutter-xs">
+              <i class="ph ph-map-trifold text-[24px] text-primary shrink-0 mt-0.5" aria-hidden="true"></i>
+              <div class="flex flex-col gap-1">
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">No local service listed in this region</h2>
+                <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+                  We do not have a verified local centre listed here yet. You can call the national helpline 7711 from any phone at any time, or clear your filters.
+                </p>
+              </div>
+            </div>
+            <div>
+              <button type="button" id="reset-filters-btn" class="min-h-[48px] px-gutter-sm py-2 rounded bg-primary text-on-primary hover:bg-primary-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary inline-flex items-center gap-1.5">
+                <i class="ph ph-arrow-counter-clockwise text-[24px] shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Show all services</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Offline state -->
+          <div id="offline-state" class="hidden bg-info text-on-info border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start gap-gutter-xs">
+              <i class="ph ph-wifi-slash text-[24px] text-primary shrink-0 mt-0.5" aria-hidden="true"></i>
+              <div class="flex flex-col gap-1">
+                <h2 class="font-title text-title-md text-on-info" data-design-text-token="title-md">You are offline</h2>
+                <p class="font-body text-body-lg text-on-info" data-design-text-token="body-lg">
+                  Updated service hours cannot load without an internet connection. National helplines 7711 and 991 work from any phone without internet.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const stateBtns = document.querySelectorAll('.state-btn');
+      const openNowToggle = document.getElementById('open-now-toggle');
+      const helpingOtherToggle = document.getElementById('helping-other-toggle');
+      const serviceCards = document.querySelectorAll('.service-card');
+      const servicesList = document.getElementById('services-list');
+      const emptyState = document.getElementById('empty-state');
+      const offlineState = document.getElementById('offline-state');
+      const resetBtn = document.getElementById('reset-filters-btn');
+
+      let activeType = 'all';
+      let openOnly = false;
+      let viewState = 'results';
+
+      function updateView() {
+        if (viewState === 'offline') {
+          servicesList.classList.add('hidden');
+          emptyState.classList.add('hidden');
+          offlineState.classList.remove('hidden');
+          return;
+        }
+        offlineState.classList.add('hidden');
+
+        if (viewState === 'empty') {
+          servicesList.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        let visibleCount = 0;
+        serviceCards.forEach((card) => {
+          const matchesType = activeType === 'all' || card.dataset.type === activeType;
+          const matchesOpen = !openOnly || card.dataset.open === 'true';
+          if (matchesType && matchesOpen) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        if (visibleCount === 0) {
+          servicesList.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+        } else {
+          servicesList.classList.remove('hidden');
+          emptyState.classList.add('hidden');
+        }
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeType = btn.dataset.filter;
+          viewState = 'results';
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'filter-btn min-h-[48px] px-3 py-2 rounded bg-info border-2 border-primary text-on-info focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary inline-flex items-center justify-center gap-1.5'
+              : 'filter-btn min-h-[48px] px-3 py-2 rounded bg-surface border border-outline text-on-surface hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary inline-flex items-center justify-center';
+          });
+          updateView();
+        });
+      });
+
+      function wireToggle(btn, onChange) {
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('aria-checked') !== 'true';
+          btn.setAttribute('aria-checked', next ? 'true' : 'false');
+          const thumb = btn.querySelector('span');
+          if (next) {
+            btn.className = 'w-[52px] h-[32px] rounded-full bg-primary border-2 border-primary p-0.5 flex items-center justify-end shrink-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary';
+            thumb.className = 'w-6 h-6 rounded-full bg-surface block';
+          } else {
+            btn.className = 'w-[52px] h-[32px] rounded-full bg-surface border-2 border-outline p-0.5 flex items-center justify-start shrink-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary';
+            thumb.className = 'w-6 h-6 rounded-full bg-outline block';
+          }
+          if (onChange) onChange(next);
+        });
+      }
+
+      wireToggle(openNowToggle, (val) => {
+        openOnly = val;
+        updateView();
+      });
+      wireToggle(helpingOtherToggle);
+
+      stateBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          viewState = btn.dataset.viewState;
+          stateBtns.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'state-btn min-h-[48px] px-3 py-2 rounded bg-info border-2 border-primary text-on-info focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary'
+              : 'state-btn min-h-[48px] px-3 py-2 rounded bg-surface border border-outline text-on-surface hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary';
+          });
+          updateView();
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          viewState = 'results';
+          activeType = 'all';
+          openOnly = false;
+          updateView();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
