@@ -41,3 +41,28 @@ export function Check({ label, checked, onChange }) {
     </label>
   );
 }
+
+
+
+// On/off switch. State is shown by the position, the colour AND the On/Off word.
+export function Toggle({ id, label, description, note, checked, onChange, onLabel, offLabel }) {
+  return (
+    <label className="toggle card" htmlFor={id}>
+      <input
+        id={id}
+        type="checkbox"
+        role="switch"
+        checked={checked}
+        aria-describedby={`${id}-text`}
+        onChange={(e) => onChange(e.target.checked)}
+      />
+      <span className="toggle-body">
+        <span className="toggle-title">
+          {label} <span className="toggle-state">{checked ? onLabel : offLabel}</span>
+        </span>
+        <span id={`${id}-text`} className="small muted">{description}</span>
+        {note && <span className="small muted">{note}</span>}
+      </span>
+    </label>
+  );
+}
