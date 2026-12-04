@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky Today — Know Your Rights</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FAF7F2',
+        'surface': '#FFFFFF',
+        'surface-pressed': '#F2EDE4',
+        'on-surface': '#1C2321',
+        'on-surface-variant': '#4A5551',
+        'primary': '#17565C',
+        'primary-pressed': '#114146',
+        'on-primary': '#FFFFFF',
+        'emergency': '#A8261D',
+        'emergency-pressed': '#871E17',
+        'on-emergency': '#FFFFFF',
+        'warning': '#FCEFD2',
+        'on-warning': '#6B4300',
+        'verified': '#E3F0E7',
+        'on-verified': '#1D5C3A',
+        'info': '#EAF1F6',
+        'on-info': '#1C2321',
+        'outline': '#5F6965',
+        'outline-variant': '#E4DED3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '8px',
+        'gutter-sm': '16px',
+        'gutter-md': '24px',
+        'gutter-lg': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&amp;family=Noto+Sans+Ethiopic:wght@400;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    body { font-family: 'Noto Sans', 'Noto Sans Ethiopic', sans-serif; }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed top safety bar -->
+    <header aria-label="Safety bar" class="sticky top-0 z-20 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1120px] mx-auto px-gutter-sm sm:px-page-margin py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <i class="ph ph-shield-check text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Nothing is saved on this device</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">· Press Esc twice to exit</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <a href="../web-pin-dialog/WebPinDialog.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2 inline-flex items-center gap-1.5">
+            <i class="ph ph-lock text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Lock</span>
+          </a>
+          <a href="../web-delete-everything/WebDeleteEverything.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2 inline-flex items-center gap-1.5">
+            <i class="ph ph-trash text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Delete everything</span>
+          </a>
+          <a href="../web-weather-home/WebWeatherHome.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-on-surface text-surface hover:bg-primary-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2 inline-flex items-center gap-1.5">
+            <i class="ph ph-eye-slash text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Quick exit</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[1120px] w-full mx-auto px-gutter-sm sm:px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Page header -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Know your rights</h1>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Plain information · SYNTHETIC sample</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <a href="../web-services/WebServices.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary inline-flex items-center gap-1.5">
+            <i class="ph ph-arrow-left text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Back to services</span>
+          </a>
+          <a href="../web-online-safety/WebOnlineSafety.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-primary text-on-primary hover:bg-primary-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary inline-flex items-center gap-1.5">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Online safety</span>
+            <i class="ph ph-arrow-right text-[24px] shrink-0" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Two-column layout: Topic list on left, reading panel on right -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+
+        <!-- Left column: Topic list -->
+        <nav aria-label="Rights topics" class="lg:col-span-4 flex flex-col gap-gutter-xs">
+          <button type="button" data-topic="0" aria-current="true" class="topic-btn min-h-[52px] w-full px-gutter-sm py-3 rounded bg-info border-2 border-primary text-on-info text-left flex items-center justify-between gap-gutter-xs focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Protection from harm</span>
+            <i class="ph ph-caret-right text-[20px] text-primary shrink-0" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" data-topic="1" aria-current="false" class="topic-btn min-h-[52px] w-full px-gutter-sm py-3 rounded bg-surface border border-outline text-on-surface hover:bg-surface-pressed text-left flex items-center justify-between gap-gutter-xs focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Medical care after assault</span>
+            <i class="ph ph-caret-right text-[20px] text-on-surface-variant shrink-0" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" data-topic="2" aria-current="false" class="topic-btn min-h-[52px] w-full px-gutter-sm py-3 rounded bg-surface border border-outline text-on-surface hover:bg-surface-pressed text-left flex items-center justify-between gap-gutter-xs focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Marriage, children, and home</span>
+            <i class="ph ph-caret-right text-[20px] text-on-surface-variant shrink-0" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" data-topic="3" aria-current="false" class="topic-btn min-h-[52px] w-full px-gutter-sm py-3 rounded bg-surface border border-outline text-on-surface hover:bg-surface-pressed text-left flex items-center justify-between gap-gutter-xs focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Reporting is your choice</span>
+            <i class="ph ph-caret-right text-[20px] text-on-surface-variant shrink-0" aria-hidden="true"></i>
+          </button>
+        </nav>
+
+        <!-- Right column: Reading panel -->
+        <article aria-label="Rights reading panel" class="lg:col-span-8 bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs border-b border-outline-variant pb-gutter-sm">
+            <h2 id="topic-title" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Protection from harm</h2>
+            <button type="button" aria-pressed="false" class="min-h-[48px] px-gutter-sm py-2 rounded bg-info text-on-info border border-outline hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary inline-flex items-center gap-1.5 shrink-0">
+              <i class="ph ph-speaker-high text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Listen</span>
+            </button>
+          </div>
+
+          <p id="topic-body" class="font-body text-body-lg text-on-surface max-w-prose" data-design-text-token="body-lg">
+            Under Ethiopian law, violence inside marriage or at home is a crime. No one has the right to hit, threaten, or force you, even if they are your husband or relative.
+          </p>
+
+          <p id="topic-source" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Source: Revised Criminal Code of Ethiopia (plain summary)
+          </p>
+
+          <div class="bg-info text-on-info border border-outline-variant rounded-lg p-gutter-sm flex items-center gap-gutter-xs">
+            <i class="ph ph-info text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm text-on-info" data-design-text-token="label-sm">This is information, not legal advice</span>
+          </div>
+
+          <div class="pt-gutter-xs border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Legal aid (SYNTHETIC · Call from a phone)</span>
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">011 000 0088</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Ethiopian Women Lawyers Aid Desk · Free</span>
+          </div>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const topics = [
+        {
+          title: 'Protection from harm',
+          body: 'Under Ethiopian law, violence inside marriage or at home is a crime. No one has the right to hit, threaten, or force you, even if they are your husband or relative.',
+          source: 'Source: Revised Criminal Code of Ethiopia (plain summary)'
+        },
+        {
+          title: 'Medical care after assault',
+          body: 'You can go to a public health centre or one-stop clinic for care without a police report first. Doctors can treat injuries and give emergency medicine.',
+          source: 'Source: Ministry of Health One-Stop Centre guidelines (plain summary)'
+        },
+        {
+          title: 'Marriage, children, and home',
+          body: 'Women have equal rights to property shared during marriage and to seek protection or separation if they are unsafe at home.',
+          source: 'Source: Revised Family Code of Ethiopia (plain summary)'
+        },
+        {
+          title: 'Reporting is your choice',
+          body: 'You can speak with a helpline, a social worker, or legal aid first before deciding whether to report to the police.',
+          source: 'Source: Legal Aid Ethiopia public guide (plain summary)'
+        }
+      ];
+
+      const buttons = document.querySelectorAll('.topic-btn');
+      const titleEl = document.getElementById('topic-title');
+      const bodyEl = document.getElementById('topic-body');
+      const sourceEl = document.getElementById('topic-source');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = topics[Number(btn.dataset.topic)];
+          titleEl.textContent = item.title;
+          bodyEl.textContent = item.body;
+          sourceEl.textContent = item.source;
+
+          buttons.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-current', active ? 'true' : 'false');
+            b.className = active
+              ? 'topic-btn min-h-[52px] w-full px-gutter-sm py-3 rounded bg-info border-2 border-primary text-on-info text-left flex items-center justify-between gap-gutter-xs focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary'
+              : 'topic-btn min-h-[52px] w-full px-gutter-sm py-3 rounded bg-surface border border-outline text-on-surface hover:bg-surface-pressed text-left flex items-center justify-between gap-gutter-xs focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary';
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

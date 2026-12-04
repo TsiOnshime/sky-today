@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky Today — Optional AI Guide</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FAF7F2',
+        'surface': '#FFFFFF',
+        'surface-pressed': '#F2EDE4',
+        'on-surface': '#1C2321',
+        'on-surface-variant': '#4A5551',
+        'primary': '#17565C',
+        'primary-pressed': '#114146',
+        'on-primary': '#FFFFFF',
+        'emergency': '#A8261D',
+        'emergency-pressed': '#871E17',
+        'on-emergency': '#FFFFFF',
+        'warning': '#FCEFD2',
+        'on-warning': '#6B4300',
+        'verified': '#E3F0E7',
+        'on-verified': '#1D5C3A',
+        'info': '#EAF1F6',
+        'on-info': '#1C2321',
+        'outline': '#5F6965',
+        'outline-variant': '#E4DED3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '8px',
+        'gutter-sm': '16px',
+        'gutter-md': '24px',
+        'gutter-lg': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&amp;family=Noto+Sans+Ethiopic:wght@400;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    body { font-family: 'Noto Sans', 'Noto Sans Ethiopic', sans-serif; }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed top safety bar -->
+    <header aria-label="Safety bar" class="sticky top-0 z-20 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1120px] mx-auto px-gutter-sm sm:px-page-margin py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <i class="ph ph-shield-check text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Nothing is saved on this device</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">· Press Esc twice to exit</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <a href="../web-pin-dialog/WebPinDialog.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed inline-flex items-center gap-1.5">
+            <i class="ph ph-lock text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Lock</span>
+          </a>
+          <a href="../web-weather-home/WebWeatherHome.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed inline-flex items-center gap-1.5">
+            <i class="ph ph-trash text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Delete everything</span>
+          </a>
+          <a href="../web-weather-home/WebWeatherHome.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-on-surface text-surface hover:bg-primary-pressed inline-flex items-center gap-1.5">
+            <i class="ph ph-eye-slash text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Quick exit</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[640px] w-full mx-auto px-gutter-sm py-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+        <h1 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Ask a question</h1>
+        <button type="button" aria-pressed="false" class="min-h-[48px] px-gutter-sm py-2 rounded bg-info text-on-info border border-outline hover:bg-surface-pressed inline-flex items-center gap-1.5">
+          <i class="ph ph-speaker-high text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Listen</span>
+        </button>
+      </div>
+
+      <!-- Above text box: AI disclaimer with "Talk to a person" beside it -->
+      <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-gutter-xs items-stretch">
+        <div role="region" aria-label="AI notice" class="bg-info text-on-info border border-outline-variant rounded-lg p-gutter-sm flex items-center gap-gutter-xs">
+          <i class="ph ph-info text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+          <p class="font-body text-body-sm text-on-info" data-design-text-token="body-sm">
+            I am an AI. I cannot give legal or medical advice.
+          </p>
+        </div>
+        <a href="../web-danger/WebDanger.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2 inline-flex items-center justify-center gap-1.5 shrink-0">
+          <i class="ph ph-phone text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Talk to a person</span>
+        </a>
+      </div>
+
+      <!-- Plain text box (no chat bubbles or avatar) -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="web-ai-input" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+          Write your question in plain words
+        </label>
+        <textarea id="web-ai-input" rows="3" placeholder="Example: Where can I find a safe place in Bahir Dar?" class="w-full rounded bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant p-gutter-xs font-body text-body-lg focus:outline-none focus:ring-[3px] focus:ring-primary focus:border-primary"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <a href="../web-age/WebAge.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed inline-flex items-center gap-1.5">
+            <i class="ph ph-arrow-left text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Back</span>
+          </a>
+          <button type="button" class="min-h-[48px] px-gutter-md py-2.5 rounded bg-primary text-on-primary hover:bg-primary-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2 inline-flex items-center gap-gutter-xs">
+            <i class="ph ph-magnifying-glass text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Find guidance</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Checking, Unsure, and Offline states -->
+      <section aria-label="Guide response states" class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Response states</span>
+
+        <div aria-busy="true" class="bg-surface border border-outline-variant rounded-lg p-gutter-sm flex items-center gap-gutter-xs">
+          <i class="ph ph-circle-notch text-[24px] text-primary animate-spin shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">Checking your question...</span>
+        </div>
+
+        <div class="bg-warning text-on-warning border border-outline rounded-lg p-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <i class="ph ph-warning text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-body text-body-lg text-on-warning" data-design-text-token="body-lg">I am not sure how to answer that safely.</span>
+          </div>
+          <a href="../web-safety-check/WebSafetyCheck.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed inline-flex items-center gap-1.5">
+            <i class="ph ph-arrow-left text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Return to questions</span>
+          </a>
+        </div>
+
+        <div class="bg-info text-on-info border border-outline-variant rounded-lg p-gutter-sm flex items-center gap-gutter-xs">
+          <i class="ph ph-wifi-slash text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-lg text-on-info" data-design-text-token="body-lg">You are offline. The AI guide needs an internet connection.</span>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky Today — Region</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FAF7F2',
+        'surface': '#FFFFFF',
+        'surface-pressed': '#F2EDE4',
+        'on-surface': '#1C2321',
+        'on-surface-variant': '#4A5551',
+        'primary': '#17565C',
+        'primary-pressed': '#114146',
+        'on-primary': '#FFFFFF',
+        'emergency': '#A8261D',
+        'emergency-pressed': '#871E17',
+        'on-emergency': '#FFFFFF',
+        'warning': '#FCEFD2',
+        'on-warning': '#6B4300',
+        'verified': '#E3F0E7',
+        'on-verified': '#1D5C3A',
+        'info': '#EAF1F6',
+        'on-info': '#1C2321',
+        'outline': '#5F6965',
+        'outline-variant': '#E4DED3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '8px',
+        'gutter-sm': '16px',
+        'gutter-md': '24px',
+        'gutter-lg': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&amp;family=Noto+Sans+Ethiopic:wght@400;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    body { font-family: 'Noto Sans', 'Noto Sans Ethiopic', sans-serif; }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed top safety bar -->
+    <header aria-label="Safety bar" class="sticky top-0 z-20 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1120px] mx-auto px-gutter-sm sm:px-page-margin py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <i class="ph ph-shield-check text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Nothing is saved on this device</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">· Press Esc twice to exit</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <a href="../web-pin-dialog/WebPinDialog.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed inline-flex items-center gap-1.5">
+            <i class="ph ph-lock text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Lock</span>
+          </a>
+          <a href="../web-weather-home/WebWeatherHome.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed inline-flex items-center gap-1.5">
+            <i class="ph ph-trash text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Delete everything</span>
+          </a>
+          <a href="../web-weather-home/WebWeatherHome.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-on-surface text-surface hover:bg-primary-pressed inline-flex items-center gap-1.5">
+            <i class="ph ph-eye-slash text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Quick exit</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[640px] w-full mx-auto px-gutter-sm py-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">4 of 5</span>
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" aria-pressed="false" class="min-h-[48px] px-gutter-sm py-2 rounded bg-info text-on-info border border-outline hover:bg-surface-pressed inline-flex items-center gap-1.5">
+            <i class="ph ph-speaker-high text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Listen</span>
+          </button>
+          <a href="../web-danger/WebDanger.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed inline-flex items-center gap-1.5">
+            <i class="ph ph-phone text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Talk to a person</span>
+          </a>
+        </div>
+      </div>
+
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Which region are you in?</h1>
+        <div class="bg-info text-on-info border border-outline-variant rounded-lg p-gutter-xs flex items-center gap-gutter-xs">
+          <i class="ph ph-map-pin text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-sm text-on-info" data-design-text-token="body-sm">We do not use your location.</span>
+        </div>
+      </section>
+
+      <fieldset class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs">
+        <legend class="sr-only">Ethiopian regions</legend>
+        <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-info border-2 border-primary flex items-center gap-gutter-xs cursor-pointer">
+          <input type="radio" name="web_region" checked class="sr-only"><i class="ph-fill ph-radio-button text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-lg text-on-info" data-design-text-token="label-lg">Addis Ababa</span>
+        </label>
+        <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+          <input type="radio" name="web_region" class="sr-only"><i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">Oromia</span>
+        </label>
+        <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+          <input type="radio" name="web_region" class="sr-only"><i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">Amhara</span>
+        </label>
+        <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+          <input type="radio" name="web_region" class="sr-only"><i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">Tigray</span>
+        </label>
+        <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+          <input type="radio" name="web_region" class="sr-only"><i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">Sidama</span>
+        </label>
+        <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+          <input type="radio" name="web_region" class="sr-only"><i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">South Ethiopia</span>
+        </label>
+        <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+          <input type="radio" name="web_region" class="sr-only"><i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">Somali</span>
+        </label>
+        <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+          <input type="radio" name="web_region" class="sr-only"><i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">Dire Dawa</span>
+        </label>
+      </fieldset>
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+        <div class="flex items-center gap-gutter-xs">
+          <a href="../web-what-happened/WebWhatHappened.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed inline-flex items-center gap-1.5">
+            <i class="ph ph-arrow-left text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Back</span>
+          </a>
+          <a href="../web-age/WebAge.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed inline-flex items-center gap-1.5">
+            <i class="ph ph-skip-forward text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Skip</span>
+          </a>
+        </div>
+
+        <a href="../web-age/WebAge.html" class="min-h-[48px] px-gutter-md py-2.5 rounded bg-primary text-on-primary hover:bg-primary-pressed inline-flex items-center gap-gutter-xs">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue</span>
+          <i class="ph ph-arrow-right text-[24px] shrink-0" aria-hidden="true"></i>
+        </a>
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky Today — Summary Builder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FAF7F2',
+        'surface': '#FFFFFF',
+        'surface-pressed': '#F2EDE4',
+        'on-surface': '#1C2321',
+        'on-surface-variant': '#4A5551',
+        'primary': '#17565C',
+        'primary-pressed': '#114146',
+        'on-primary': '#FFFFFF',
+        'emergency': '#A8261D',
+        'emergency-pressed': '#871E17',
+        'on-emergency': '#FFFFFF',
+        'warning': '#FCEFD2',
+        'on-warning': '#6B4300',
+        'verified': '#E3F0E7',
+        'on-verified': '#1D5C3A',
+        'info': '#EAF1F6',
+        'on-info': '#1C2321',
+        'outline': '#5F6965',
+        'outline-variant': '#E4DED3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '8px',
+        'gutter-sm': '16px',
+        'gutter-md': '24px',
+        'gutter-lg': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&amp;family=Noto+Sans+Ethiopic:wght@400;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    body { font-family: 'Noto Sans', 'Noto Sans Ethiopic', sans-serif; }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed top safety bar -->
+    <header aria-label="Safety bar" class="sticky top-0 z-20 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1120px] mx-auto px-gutter-sm sm:px-page-margin py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <i class="ph ph-shield-check text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Nothing is saved on this device</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">· Press Esc twice to exit</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <a href="../web-pin-dialog/WebPinDialog.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2 inline-flex items-center gap-1.5">
+            <i class="ph ph-lock text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Lock</span>
+          </a>
+          <a href="../web-weather-home/WebWeatherHome.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2 inline-flex items-center gap-1.5">
+            <i class="ph ph-trash text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Delete everything</span>
+          </a>
+          <a href="../web-weather-home/WebWeatherHome.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-on-surface text-surface hover:bg-primary-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2 inline-flex items-center gap-1.5">
+            <i class="ph ph-eye-slash text-[24px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Quick exit</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[1120px] w-full mx-auto px-gutter-sm sm:px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Page header -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Prepare a summary</h1>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tick only what you want to share · No typing needed · SYNTHETIC</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" aria-pressed="false" class="min-h-[48px] px-gutter-sm py-2 rounded bg-info text-on-info border border-outline hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary inline-flex items-center gap-1.5">
+            <i class="ph ph-speaker-high text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Listen</span>
+          </button>
+          <a href="../web-danger/WebDanger.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary inline-flex items-center gap-1.5">
+            <i class="ph ph-phone text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Talk to a person</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Two-column layout: Left tick options, Right live preview -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+
+        <!-- Left column: tick-only groups -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <!-- 1. What happened -->
+          <fieldset class="flex flex-col gap-gutter-xs">
+            <legend class="font-title text-title-md text-on-surface pb-1" data-design-text-token="title-md">What happened</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs">
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-info border-2 border-primary flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" name="happened" value="Hurt physically" checked class="sr-only builder-input">
+                <i class="ph-fill ph-check-square text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-info" data-design-text-token="label-sm">Hurt physically</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" name="happened" value="Sexual violence" class="sr-only builder-input">
+                <i class="ph ph-square text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Sexual violence</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" name="happened" value="Threats or insults" class="sr-only builder-input">
+                <i class="ph ph-square text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Threats or insults</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" name="happened" value="Money or control" class="sr-only builder-input">
+                <i class="ph ph-square text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Money or control</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" name="happened" value="Forced or early marriage or cutting" class="sr-only builder-input">
+                <i class="ph ph-square text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Forced or early marriage or cutting</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" name="happened" value="Being forced to work or traded" class="sr-only builder-input">
+                <i class="ph ph-square text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Being forced to work or traded</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" name="happened" value="Online abuse" class="sr-only builder-input">
+                <i class="ph ph-square text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Online abuse</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- 2. When -->
+          <fieldset class="flex flex-col gap-gutter-xs">
+            <legend class="font-title text-title-md text-on-surface pb-1" data-design-text-token="title-md">When</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-xs">
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-info border-2 border-primary flex items-center gap-gutter-xs cursor-pointer">
+                <input type="radio" name="when" value="Today" checked class="sr-only builder-input">
+                <i class="ph-fill ph-radio-button text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-info" data-design-text-token="label-sm">Today</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="radio" name="when" value="This week" class="sr-only builder-input">
+                <i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">This week</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="radio" name="when" value="Earlier" class="sr-only builder-input">
+                <i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Earlier</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- 3. Who is at risk -->
+          <fieldset class="flex flex-col gap-gutter-xs">
+            <legend class="font-title text-title-md text-on-surface pb-1" data-design-text-token="title-md">Who is at risk</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-xs">
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-info border-2 border-primary flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" name="at_risk" value="Myself" checked class="sr-only builder-input">
+                <i class="ph-fill ph-check-square text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-info" data-design-text-token="label-sm">Myself</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" name="at_risk" value="Children" class="sr-only builder-input">
+                <i class="ph ph-square text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Children</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" name="at_risk" value="Another person" class="sr-only builder-input">
+                <i class="ph ph-square text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Another person</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- 4. Help needed -->
+          <fieldset class="flex flex-col gap-gutter-xs">
+            <legend class="font-title text-title-md text-on-surface pb-1" data-design-text-token="title-md">Help needed</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs">
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-info border-2 border-primary flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" name="help_needed" value="A safe place" checked class="sr-only builder-input">
+                <i class="ph-fill ph-check-square text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-info" data-design-text-token="label-sm">A safe place</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" name="help_needed" value="Medical care" class="sr-only builder-input">
+                <i class="ph ph-square text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Medical care</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" name="help_needed" value="Legal help" class="sr-only builder-input">
+                <i class="ph ph-square text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Legal help</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" name="help_needed" value="Someone to talk to" class="sr-only builder-input">
+                <i class="ph ph-square text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Someone to talk to</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- 5. Region -->
+          <fieldset class="flex flex-col gap-gutter-xs">
+            <legend class="font-title text-title-md text-on-surface pb-1" data-design-text-token="title-md">Region</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-xs">
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-info border-2 border-primary flex items-center gap-gutter-xs cursor-pointer">
+                <input type="radio" name="region" value="Addis Ababa" checked class="sr-only builder-input">
+                <i class="ph-fill ph-radio-button text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-info" data-design-text-token="label-sm">Addis Ababa</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="radio" name="region" value="Oromia" class="sr-only builder-input">
+                <i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Oromia</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="radio" name="region" value="Amhara" class="sr-only builder-input">
+                <i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Amhara</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="radio" name="region" value="Tigray" class="sr-only builder-input">
+                <i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Tigray</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="radio" name="region" value="Sidama" class="sr-only builder-input">
+                <i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Sidama</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="radio" name="region" value="Other region" class="sr-only builder-input">
+                <i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Other region</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- 6. Safe time to contact -->
+          <fieldset class="flex flex-col gap-gutter-xs">
+            <legend class="font-title text-title-md text-on-surface pb-1" data-design-text-token="title-md">Safe time to contact</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs">
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-info border-2 border-primary flex items-center gap-gutter-xs cursor-pointer">
+                <input type="radio" name="safe_time" value="Do not call me" checked class="sr-only builder-input">
+                <i class="ph-fill ph-radio-button text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-info" data-design-text-token="label-sm">Do not call me</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="radio" name="safe_time" value="Morning (08:00–12:00)" class="sr-only builder-input">
+                <i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Morning (08:00–12:00)</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="radio" name="safe_time" value="Afternoon (12:00–17:00)" class="sr-only builder-input">
+                <i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Afternoon (12:00–17:00)</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="radio" name="safe_time" value="Evening (17:00–20:00)" class="sr-only builder-input">
+                <i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Evening (17:00–20:00)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- 7. Language -->
+          <fieldset class="flex flex-col gap-gutter-xs">
+            <legend class="font-title text-title-md text-on-surface pb-1" data-design-text-token="title-md">Language</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-xs">
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-info border-2 border-primary flex items-center gap-gutter-xs cursor-pointer">
+                <input type="radio" name="language" value="አማርኛ" checked class="sr-only builder-input">
+                <i class="ph-fill ph-radio-button text-[24px] text-primary shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-info" data-design-text-token="label-sm">አማርኛ</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="radio" name="language" value="Afaan Oromoo" class="sr-only builder-input">
+                <i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Afaan Oromoo</span>
+              </label>
+              <label class="min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer">
+                <input type="radio" name="language" value="ትግርኛ" class="sr-only builder-input">
+                <i class="ph ph-circle text-[24px] text-outline shrink-0" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">ትግርኛ</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- Right column: Live preview -->
+        <aside aria-label="Live summary preview" class="lg:col-span-5 lg:sticky lg:top-24 bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs border-b border-outline-variant pb-gutter-xs">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Live preview</h2>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">SYNTHETIC</span>
+          </div>
+
+          <div class="bg-info text-on-info rounded p-gutter-xs flex items-center gap-1.5">
+            <i class="ph ph-shield-check text-[20px] text-primary shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-sm text-on-info" data-design-text-token="label-sm">Nothing is sent or saved.</span>
+          </div>
+
+          <dl class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-col">
+              <dt class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">What happened</dt>
+              <dd id="preview-happened" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Hurt physically</dd>
+            </div>
+            <div class="flex flex-col">
+              <dt class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">When</dt>
+              <dd id="preview-when" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Today</dd>
+            </div>
+            <div class="flex flex-col">
+              <dt class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Who is at risk</dt>
+              <dd id="preview-risk" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Myself</dd>
+            </div>
+            <div class="flex flex-col">
+              <dt class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Help needed</dt>
+              <dd id="preview-help" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">A safe place</dd>
+            </div>
+            <div class="flex flex-col">
+              <dt class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Region</dt>
+              <dd id="preview-region" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Addis Ababa</dd>
+            </div>
+            <div class="flex flex-col">
+              <dt class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Safe time to contact</dt>
+              <dd id="preview-time" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Do not call me</dd>
+            </div>
+            <div class="flex flex-col">
+              <dt class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Language</dt>
+              <dd id="preview-language" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">አማርኛ</dd>
+            </div>
+          </dl>
+
+          <div class="pt-gutter-xs border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-xs">
+            <a href="../web-consent/WebConsent.html" class="min-h-[48px] px-gutter-sm py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary inline-flex items-center gap-1.5">
+              <i class="ph ph-arrow-left text-[24px] shrink-0" aria-hidden="true"></i>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Back</span>
+            </a>
+            <a href="../web-screenshot-warning/WebScreenshotWarning.html" class="min-h-[48px] px-gutter-md py-2.5 rounded bg-primary text-on-primary hover:bg-primary-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary inline-flex items-center gap-gutter-xs">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue</span>
+              <i class="ph ph-arrow-right text-[24px] shrink-0" aria-hidden="true"></i>
+            </a>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const inputs = document.querySelectorAll('.builder-input');
+
+      function updateStylesAndPreview() {
+        inputs.forEach((input) => {
+          const label = input.closest('label');
+          const icon = label.querySelector('i');
+          const textSpan = label.querySelector('span');
+          const isCheckbox = input.type === 'checkbox';
+
+          if (input.checked) {
+            label.className = 'min-h-[48px] px-gutter-sm py-2.5 rounded bg-info border-2 border-primary flex items-center gap-gutter-xs cursor-pointer';
+            icon.className = isCheckbox
+              ? 'ph-fill ph-check-square text-[24px] text-primary shrink-0'
+              : 'ph-fill ph-radio-button text-[24px] text-primary shrink-0';
+            textSpan.className = 'font-label text-label-sm text-on-info';
+          } else {
+            label.className = 'min-h-[48px] px-gutter-sm py-2.5 rounded bg-surface border border-outline hover:bg-surface-pressed flex items-center gap-gutter-xs cursor-pointer';
+            icon.className = isCheckbox
+              ? 'ph ph-square text-[24px] text-outline shrink-0'
+              : 'ph ph-circle text-[24px] text-outline shrink-0';
+            textSpan.className = 'font-label text-label-sm text-on-surface';
+          }
+        });
+
+        const getValues = (name) =>
+          Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
+
+        const setPreview = (id, vals) => {
+          document.getElementById(id).textContent = vals.length ? vals.join(', ') : 'Not selected';
+        };
+
+        setPreview('preview-happened', getValues('happened'));
+        setPreview('preview-when', getValues('when'));
+        setPreview('preview-risk', getValues('at_risk'));
+        setPreview('preview-help', getValues('help_needed'));
+        setPreview('preview-region', getValues('region'));
+        setPreview('preview-time', getValues('safe_time'));
+        setPreview('preview-language', getValues('language'));
+      }
+
+      inputs.forEach((input) => {
+        input.addEventListener('change', updateStylesAndPreview);
+      });
+    })();
+  </script>
+
+
+</body></html>
