@@ -1,0 +1,4 @@
+.ussd-phone { width: 100%; max-width: 320px; margin: 0 auto; padding: var(--space-2); border: 2px solid var(--outline); border-radius: var(--radius-lg); background: var(--surface); }
+.ussd-screen { min-height: 280px; margin: 0; padding: var(--space-2); background: var(--info); color: var(--on-info); border-radius: var(--radius-sm); font: 16px/1.4 ui-monospace, 'Noto Sans Ethiopic', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ussd-phone input { min-height: 48px; padding: 0 var(--space-2); font: inherit; border: 1px solid var(--outline); border-radius: var(--radius); }
+.ussd-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-1); }
