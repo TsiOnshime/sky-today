@@ -3,7 +3,9 @@
     "id": "line-991",
     "name": "Police emergency",
     "type": "hotline",
-    "services": [],
+    "services": [
+      "emergency"
+    ],
     "region": "national",
     "address": "",
     "hours": {},
@@ -19,7 +21,9 @@
     "id": "line-7711",
     "name": "Helpline 7711 (name to be confirmed)",
     "type": "hotline",
-    "services": [],
+    "services": [
+      "helpline"
+    ],
     "region": "national",
     "address": "",
     "hours": {},
@@ -35,7 +39,9 @@
     "id": "line-ewla",
     "name": "EWLA legal aid",
     "type": "hotline",
-    "services": [],
+    "services": [
+      "legal_aid"
+    ],
     "region": "national",
     "address": "",
     "hours": {},
@@ -51,7 +57,9 @@
     "id": "line-8844",
     "name": "8844 (service to be confirmed)",
     "type": "hotline",
-    "services": [],
+    "services": [
+      "unconfirmed"
+    ],
     "region": "national",
     "address": "",
     "hours": {},
@@ -67,7 +75,9 @@
     "id": "line-9043",
     "name": "9043 (service to be confirmed)",
     "type": "hotline",
-    "services": [],
+    "services": [
+      "unconfirmed"
+    ],
     "region": "national",
     "address": "",
     "hours": {},
@@ -83,7 +93,9 @@
     "id": "line-8797",
     "name": "Anti-trafficking (to be confirmed)",
     "type": "hotline",
-    "services": [],
+    "services": [
+      "anti_trafficking"
+    ],
     "region": "national",
     "address": "",
     "hours": {},
@@ -99,60 +111,71 @@
     "id": "syn-health-a",
     "name": "SYNTHETIC health service A",
     "type": "health",
-    "services": [],
+    "services": [
+      "medical_care",
+      "one_stop_centre"
+    ],
     "region": "Sample Zone A",
-    "address": "SYNTHETIC address",
+    "address": "SYNTHETIC address, Sample Zone A",
     "hours": {
       "open": "00:00",
       "close": "24:00"
     },
     "cost": "free",
     "languages": [
-      "am"
+      "am",
+      "om"
     ],
-    "accessibility": "",
+    "accessibility": "SYNTHETIC: step-free entrance",
     "phone": "0900000000",
-    "verified_date": null,
-    "verified_by": "",
+    "verified_date": "2026-12-01",
+    "verified_by": "SYNTHETIC tester",
     "synthetic": true
   },
   {
     "id": "syn-legal-a",
     "name": "SYNTHETIC legal service A",
     "type": "legal",
-    "services": [],
+    "services": [
+      "legal_aid"
+    ],
     "region": "Sample Zone A",
-    "address": "SYNTHETIC address",
+    "address": "SYNTHETIC address, Sample Zone A",
     "hours": {
-      "open": "00:00",
-      "close": "24:00"
+      "open": "08:30",
+      "close": "17:30"
     },
     "cost": "free",
     "languages": [
-      "am"
+      "am",
+      "om"
     ],
-    "accessibility": "",
+    "accessibility": "SYNTHETIC: step-free entrance",
     "phone": "0900000000",
-    "verified_date": null,
-    "verified_by": "",
+    "verified_date": "2026-08-01",
+    "verified_by": "SYNTHETIC tester",
     "synthetic": true
   },
   {
     "id": "syn-psychosocial-a",
     "name": "SYNTHETIC psychosocial service A",
     "type": "psychosocial",
-    "services": [],
+    "services": [
+      "counselling",
+      "child_protection"
+    ],
     "region": "Sample Zone A",
-    "address": "SYNTHETIC address",
+    "address": "SYNTHETIC address, Sample Zone A",
     "hours": {
-      "open": "00:00",
-      "close": "24:00"
+      "open": "08:30",
+      "close": "17:30"
     },
     "cost": "free",
     "languages": [
-      "am"
+      "am",
+      "om"
     ],
-    "accessibility": "",
+    "accessibility": "SYNTHETIC: no accessibility information",
     "phone": "0900000000",
     "verified_date": null,
     "verified_by": "",
@@ -162,18 +185,23 @@
     "id": "syn-protection-a",
     "name": "SYNTHETIC protection service A",
     "type": "protection",
-    "services": [],
+    "services": [
+      "police_gbv_desk",
+      "shelter",
+      "child_protection"
+    ],
     "region": "Sample Zone A",
-    "address": "SYNTHETIC address",
+    "address": "SYNTHETIC address, Sample Zone A",
     "hours": {
       "open": "00:00",
       "close": "24:00"
     },
     "cost": "free",
     "languages": [
-      "am"
+      "am",
+      "om"
     ],
-    "accessibility": "",
+    "accessibility": "SYNTHETIC: no accessibility information",
     "phone": "0900000000",
     "verified_date": null,
     "verified_by": "",
@@ -183,18 +211,22 @@
     "id": "syn-health-b",
     "name": "SYNTHETIC health service B",
     "type": "health",
-    "services": [],
+    "services": [
+      "medical_care",
+      "one_stop_centre"
+    ],
     "region": "Sample Zone B",
-    "address": "SYNTHETIC address",
+    "address": "SYNTHETIC address, Sample Zone B",
     "hours": {
       "open": "00:00",
       "close": "24:00"
     },
     "cost": "free",
     "languages": [
-      "am"
+      "am",
+      "ti"
     ],
-    "accessibility": "",
+    "accessibility": "SYNTHETIC: step-free entrance",
     "phone": "0900000000",
     "verified_date": null,
     "verified_by": "",
@@ -204,18 +236,21 @@
     "id": "syn-legal-b",
     "name": "SYNTHETIC legal service B",
     "type": "legal",
-    "services": [],
+    "services": [
+      "legal_aid"
+    ],
     "region": "Sample Zone B",
-    "address": "SYNTHETIC address",
+    "address": "SYNTHETIC address, Sample Zone B",
     "hours": {
-      "open": "00:00",
-      "close": "24:00"
+      "open": "08:30",
+      "close": "17:30"
     },
     "cost": "free",
     "languages": [
-      "am"
+      "am",
+      "ti"
     ],
-    "accessibility": "",
+    "accessibility": "SYNTHETIC: step-free entrance",
     "phone": "0900000000",
     "verified_date": null,
     "verified_by": "",
@@ -225,18 +260,22 @@
     "id": "syn-psychosocial-b",
     "name": "SYNTHETIC psychosocial service B",
     "type": "psychosocial",
-    "services": [],
-    "region": "Sample Zone B",
-    "address": "SYNTHETIC address",
-    "hours": {
-      "open": "00:00",
-      "close": "24:00"
-    },
-    "cost": "free",
-    "languages": [
-      "am"
+    "services": [
+      "counselling",
+      "child_protection"
     ],
-    "accessibility": "",
+    "region": "Sample Zone B",
+    "address": "SYNTHETIC address, Sample Zone B",
+    "hours": {
+      "open": "08:30",
+      "close": "17:30"
+    },
+    "cost": "paid",
+    "languages": [
+      "am",
+      "ti"
+    ],
+    "accessibility": "SYNTHETIC: no accessibility information",
     "phone": "0900000000",
     "verified_date": null,
     "verified_by": "",
@@ -246,18 +285,23 @@
     "id": "syn-protection-b",
     "name": "SYNTHETIC protection service B",
     "type": "protection",
-    "services": [],
+    "services": [
+      "police_gbv_desk",
+      "shelter",
+      "child_protection"
+    ],
     "region": "Sample Zone B",
-    "address": "SYNTHETIC address",
+    "address": "SYNTHETIC address, Sample Zone B",
     "hours": {
       "open": "00:00",
       "close": "24:00"
     },
     "cost": "free",
     "languages": [
-      "am"
+      "am",
+      "ti"
     ],
-    "accessibility": "",
+    "accessibility": "SYNTHETIC: no accessibility information",
     "phone": "0900000000",
     "verified_date": null,
     "verified_by": "",
