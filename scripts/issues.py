@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 # Fill in GitHub usernames to auto-assign.
-USERS = {"Beamlak": "", "Anansi": "", "Meron": "", "Venusia": "", "Tsion": ""}
+USERS = {"Beamlak": "BeamlakF", "Anansi": "anansi-sime", "Meron": "meronsisay", "Venusia": "venusiabiruk", "Tsion": "TsiOnshime"}
 ISSUES = []
 
 
@@ -181,7 +181,7 @@ def main():
         combined.append(f"## {n}. {title}\n\n{body(i)}\n")
     (ROOT / "docs/ALL_ISSUES.md").write_text("\n".join(combined), encoding="utf-8")
     if "--create" in sys.argv:
-        for i in ISSUES:
+        for i in ISSUES[5:]:
             labels = [f"area:{i['area']}", f"priority:{i['pri']}", f"owner:{i['owner']}"]
             for label in labels:
                 subprocess.run(["gh", "label", "create", label, "--force"], check=True, cwd=ROOT)
