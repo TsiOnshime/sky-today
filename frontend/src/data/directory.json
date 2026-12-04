@@ -1,0 +1,266 @@
+[
+  {
+    "id": "line-991",
+    "name": "Police emergency",
+    "type": "hotline",
+    "services": [],
+    "region": "national",
+    "address": "",
+    "hours": {},
+    "cost": "unknown",
+    "languages": [],
+    "accessibility": "",
+    "phone": "991",
+    "verified_date": null,
+    "verified_by": "",
+    "synthetic": false
+  },
+  {
+    "id": "line-7711",
+    "name": "Helpline 7711 (name to be confirmed)",
+    "type": "hotline",
+    "services": [],
+    "region": "national",
+    "address": "",
+    "hours": {},
+    "cost": "unknown",
+    "languages": [],
+    "accessibility": "",
+    "phone": "7711",
+    "verified_date": null,
+    "verified_by": "",
+    "synthetic": false
+  },
+  {
+    "id": "line-ewla",
+    "name": "EWLA legal aid",
+    "type": "hotline",
+    "services": [],
+    "region": "national",
+    "address": "",
+    "hours": {},
+    "cost": "unknown",
+    "languages": [],
+    "accessibility": "",
+    "phone": "+251115508394",
+    "verified_date": null,
+    "verified_by": "",
+    "synthetic": false
+  },
+  {
+    "id": "line-8844",
+    "name": "8844 (service to be confirmed)",
+    "type": "hotline",
+    "services": [],
+    "region": "national",
+    "address": "",
+    "hours": {},
+    "cost": "unknown",
+    "languages": [],
+    "accessibility": "",
+    "phone": "8844",
+    "verified_date": null,
+    "verified_by": "",
+    "synthetic": false
+  },
+  {
+    "id": "line-9043",
+    "name": "9043 (service to be confirmed)",
+    "type": "hotline",
+    "services": [],
+    "region": "national",
+    "address": "",
+    "hours": {},
+    "cost": "unknown",
+    "languages": [],
+    "accessibility": "",
+    "phone": "9043",
+    "verified_date": null,
+    "verified_by": "",
+    "synthetic": false
+  },
+  {
+    "id": "line-8797",
+    "name": "Anti-trafficking (to be confirmed)",
+    "type": "hotline",
+    "services": [],
+    "region": "national",
+    "address": "",
+    "hours": {},
+    "cost": "unknown",
+    "languages": [],
+    "accessibility": "",
+    "phone": "8797",
+    "verified_date": null,
+    "verified_by": "",
+    "synthetic": false
+  },
+  {
+    "id": "syn-health-a",
+    "name": "SYNTHETIC health service A",
+    "type": "health",
+    "services": [],
+    "region": "Sample Zone A",
+    "address": "SYNTHETIC address",
+    "hours": {
+      "open": "00:00",
+      "close": "24:00"
+    },
+    "cost": "free",
+    "languages": [
+      "am"
+    ],
+    "accessibility": "",
+    "phone": "0900000000",
+    "verified_date": null,
+    "verified_by": "",
+    "synthetic": true
+  },
+  {
+    "id": "syn-legal-a",
+    "name": "SYNTHETIC legal service A",
+    "type": "legal",
+    "services": [],
+    "region": "Sample Zone A",
+    "address": "SYNTHETIC address",
+    "hours": {
+      "open": "00:00",
+      "close": "24:00"
+    },
+    "cost": "free",
+    "languages": [
+      "am"
+    ],
+    "accessibility": "",
+    "phone": "0900000000",
+    "verified_date": null,
+    "verified_by": "",
+    "synthetic": true
+  },
+  {
+    "id": "syn-psychosocial-a",
+    "name": "SYNTHETIC psychosocial service A",
+    "type": "psychosocial",
+    "services": [],
+    "region": "Sample Zone A",
+    "address": "SYNTHETIC address",
+    "hours": {
+      "open": "00:00",
+      "close": "24:00"
+    },
+    "cost": "free",
+    "languages": [
+      "am"
+    ],
+    "accessibility": "",
+    "phone": "0900000000",
+    "verified_date": null,
+    "verified_by": "",
+    "synthetic": true
+  },
+  {
+    "id": "syn-protection-a",
+    "name": "SYNTHETIC protection service A",
+    "type": "protection",
+    "services": [],
+    "region": "Sample Zone A",
+    "address": "SYNTHETIC address",
+    "hours": {
+      "open": "00:00",
+      "close": "24:00"
+    },
+    "cost": "free",
+    "languages": [
+      "am"
+    ],
+    "accessibility": "",
+    "phone": "0900000000",
+    "verified_date": null,
+    "verified_by": "",
+    "synthetic": true
+  },
+  {
+    "id": "syn-health-b",
+    "name": "SYNTHETIC health service B",
+    "type": "health",
+    "services": [],
+    "region": "Sample Zone B",
+    "address": "SYNTHETIC address",
+    "hours": {
+      "open": "00:00",
+      "close": "24:00"
+    },
+    "cost": "free",
+    "languages": [
+      "am"
+    ],
+    "accessibility": "",
+    "phone": "0900000000",
+    "verified_date": null,
+    "verified_by": "",
+    "synthetic": true
+  },
+  {
+    "id": "syn-legal-b",
+    "name": "SYNTHETIC legal service B",
+    "type": "legal",
+    "services": [],
+    "region": "Sample Zone B",
+    "address": "SYNTHETIC address",
+    "hours": {
+      "open": "00:00",
+      "close": "24:00"
+    },
+    "cost": "free",
+    "languages": [
+      "am"
+    ],
+    "accessibility": "",
+    "phone": "0900000000",
+    "verified_date": null,
+    "verified_by": "",
+    "synthetic": true
+  },
+  {
+    "id": "syn-psychosocial-b",
+    "name": "SYNTHETIC psychosocial service B",
+    "type": "psychosocial",
+    "services": [],
+    "region": "Sample Zone B",
+    "address": "SYNTHETIC address",
+    "hours": {
+      "open": "00:00",
+      "close": "24:00"
+    },
+    "cost": "free",
+    "languages": [
+      "am"
+    ],
+    "accessibility": "",
+    "phone": "0900000000",
+    "verified_date": null,
+    "verified_by": "",
+    "synthetic": true
+  },
+  {
+    "id": "syn-protection-b",
+    "name": "SYNTHETIC protection service B",
+    "type": "protection",
+    "services": [],
+    "region": "Sample Zone B",
+    "address": "SYNTHETIC address",
+    "hours": {
+      "open": "00:00",
+      "close": "24:00"
+    },
+    "cost": "free",
+    "languages": [
+      "am"
+    ],
+    "accessibility": "",
+    "phone": "0900000000",
+    "verified_date": null,
+    "verified_by": "",
+    "synthetic": true
+  }
+]

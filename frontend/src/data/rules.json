@@ -1,0 +1,5 @@
+{
+  "alwaysShow": ["line-991", "line-7711"],
+  "needToType": { "medical": ["health"], "legal": ["legal"], "safe_place": ["protection"], "talk": ["psychosocial"], "not_sure": ["health", "psychosocial"] },
+  "formExtras": { "trafficking": ["line-8797"] }
+}
