@@ -3,6 +3,12 @@ on: [push, pull_request]
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: app, POSTGRES_PASSWORD: ci-only, POSTGRES_DB: app }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U app" --health-interval 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -11,4 +17,7 @@ jobs:
         with: { node-version: "22" }
       - run: python scripts/check_repo.py
       - run: cd backend && python -m unittest discover -s assist/tests -t .
+      - run: pip install -r backend/requirements.txt
+      - run: cd backend && python manage.py test directory
+        env: { DJANGO_SECRET_KEY: ci-only, POSTGRES_PASSWORD: ci-only }
       - run: cd frontend && npm install && npm run build
