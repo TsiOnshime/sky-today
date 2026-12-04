@@ -3,6 +3,7 @@ import { useSession } from "../../app/session.jsx";
 import { t } from "../../lib/i18n.js";
 import { CONSENT_CHOICES, nextAfterConsent } from "../../lib/consent.js";
 import { Banner, Button } from "../../components/ui.jsx";
+import AudioButton from "../../components/AudioButton.jsx";
 import { ConsentToggle } from "../../components/Consent.jsx";
 
 export default function ConsentScreen({ onContinue, onPrivacy }) {
@@ -18,6 +19,9 @@ export default function ConsentScreen({ onContinue, onPrivacy }) {
       <p>{tr("consent.intro")}</p>
       {/* The refusal note is always shown (spec Appendix B). */}
       <Banner tone="info">{tr("consent.refusal")}</Banner>
+      <div>
+        <AudioButton k="consent.refusal" />
+      </div>
 
       {CONSENT_CHOICES.map((choice) => (
         <ConsentToggle

@@ -2,6 +2,7 @@
 // Meron: wrap the AI guide like this ->  <ConsentGate choice="ai"> ...AI box... </ConsentGate>
 import { useSession } from "../app/session.jsx";
 import { t } from "../lib/i18n.js";
+import AudioButton from "./AudioButton.jsx";
 import { Banner, Toggle } from "./ui.jsx";
 
 // [granted, setGranted] for one choice: 'summary' | 'ai' | 'contact' | 'callback'.
@@ -19,16 +20,21 @@ export function ConsentToggle({ choice, note }) {
   const tr = (key) => t(session.language, key);
   const [granted, setGranted] = useConsent(choice);
   return (
-    <Toggle
-      id={`consent-${choice}`}
-      label={tr(`consent.${choice}.title`)}
-      description={tr(`consent.${choice}`)}
-      note={note}
-      checked={granted}
-      onChange={setGranted}
-      onLabel={tr("consent.on")}
-      offLabel={tr("consent.off")}
-    />
+    <div className="stack">
+      <Toggle
+        id={`consent-${choice}`}
+        label={tr(`consent.${choice}.title`)}
+        description={tr(`consent.${choice}`)}
+        note={note}
+        checked={granted}
+        onChange={setGranted}
+        onLabel={tr("consent.on")}
+        offLabel={tr("consent.off")}
+      />
+      <div>
+        <AudioButton k={`consent.${choice}`} />
+      </div>
+    </div>
   );
 }
 
