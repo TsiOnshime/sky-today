@@ -1,1 +1,19 @@
-["Sample Zone A", "Sample Zone B"]
+{
+  "version": 1,
+  "regions": [
+    { "id": "addis_ababa", "name": "Addis Ababa", "nearest": ["oromia", "amhara", "central_ethiopia", "sidama"] },
+    { "id": "oromia", "name": "Oromia", "nearest": ["addis_ababa", "amhara", "central_ethiopia", "sidama", "harari", "dire_dawa", "south_west_ethiopia"] },
+    { "id": "amhara", "name": "Amhara", "nearest": ["addis_ababa", "oromia", "benishangul_gumuz", "tigray", "afar"] },
+    { "id": "tigray", "name": "Tigray", "nearest": ["afar", "amhara"] },
+    { "id": "sidama", "name": "Sidama", "nearest": ["oromia", "central_ethiopia", "south_ethiopia"] },
+    { "id": "south_ethiopia", "name": "South Ethiopia", "nearest": ["sidama", "central_ethiopia", "south_west_ethiopia", "oromia"] },
+    { "id": "somali", "name": "Somali", "nearest": ["dire_dawa", "harari", "oromia", "afar"] },
+    { "id": "dire_dawa", "name": "Dire Dawa", "nearest": ["harari", "oromia", "somali", "afar"] },
+    { "id": "afar", "name": "Afar", "nearest": ["amhara", "dire_dawa", "tigray", "oromia", "somali"] },
+    { "id": "benishangul_gumuz", "name": "Benishangul-Gumuz", "nearest": ["amhara", "oromia", "gambela"] },
+    { "id": "gambela", "name": "Gambela", "nearest": ["south_west_ethiopia", "oromia", "benishangul_gumuz"] },
+    { "id": "harari", "name": "Harari", "nearest": ["dire_dawa", "oromia", "somali"] },
+    { "id": "central_ethiopia", "name": "Central Ethiopia", "nearest": ["oromia", "sidama", "south_west_ethiopia", "addis_ababa", "south_ethiopia"] },
+    { "id": "south_west_ethiopia", "name": "South West Ethiopia", "nearest": ["central_ethiopia", "south_ethiopia", "oromia", "gambela"] }
+  ]
+}

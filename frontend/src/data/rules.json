@@ -1,5 +1,41 @@
+
 {
   "alwaysShow": ["line-991", "line-7711"],
   "needToType": { "medical": ["health"], "legal": ["legal"], "safe_place": ["protection"], "talk": ["psychosocial"], "not_sure": ["health", "psychosocial"] },
-  "formExtras": { "trafficking": ["line-8797"] }
+  "formExtras": { "trafficking": ["line-8797"] },
+  "version": 1,
+  "minServices": 2,
+  "maxServices": 3,
+  "weights": { "need": 3, "situation": 1, "tag": 1, "general": 1, "childProtection": 10 },
+  "childProtectionTag": "child_protection",
+  "nationalRegionValues": ["national", "all"],
+  "generalPath": ["health", "psychosocial", "legal"],
+  "needToTypes": {
+    "medical": ["health"],
+    "legal": ["legal"],
+    "safe_place": ["protection"],
+    "talk": ["psychosocial"]
+  },
+  "situationToTypes": {
+    "physical": ["health", "protection"],
+    "sexual": ["health", "legal", "psychosocial"],
+    "emotional": ["psychosocial"],
+    "economic": ["legal"],
+    "harmful_practices": ["protection", "legal"],
+    "trafficking": ["protection", "legal"],
+    "online": ["legal", "psychosocial"]
+  },
+  "situationToTags": {
+    "physical": ["one_stop_centre"],
+    "sexual": ["one_stop_centre"],
+    "harmful_practices": ["child_protection"],
+    "trafficking": ["shelter"]
+  },
+  "situationHotlines": { "trafficking": ["trafficking"] },
+  "situationCards": { "online": "online_safety" },
+  "hotlines": [
+    { "id": "national", "number": "7711", "labelKey": "hotline.national", "always": true, "verified": false },
+    { "id": "police", "number": "991", "labelKey": "hotline.police", "always": true, "verified": true },
+    { "id": "trafficking", "number": "8797", "labelKey": "hotline.trafficking", "always": false, "verified": false }
+  ]
 }
