@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight, PaperPlaneRight } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { useSession } from '../../app/session.jsx';
-import AudioButton from '../../components/AudioButton.jsx';
+import ScreenTools from '../../components/ScreenTools.jsx';
 import { Badge, Banner, Button } from '../../components/ui.jsx';
 import contacts from '../../data/contacts.json';
 import { TEMPLATES, templateKey } from '../../lib/contact.js';
@@ -33,17 +33,19 @@ export default function TrustedContactScreen() {
   };
 
   return (
-    <main className="stack">
-      <h1>{tr('contact.title')}</h1>
-      <p className="small muted">{tr('contact.demo')}</p>
-      <div className="row">
-        <AudioButton k="contact.demo" />
-        <Button onClick={() => go('danger')}>{tr('help.talk')}</Button>
+    <main className="sk">
+      <div className="screen-head">
+        <div>
+          <h1>{tr('contact.title')}</h1>
+          <p className="small muted">{tr('contact.demo')}</p>
+        </div>
+        <ScreenTools audio="contact.demo" />
       </div>
       <div className="two-col two-col-main">
         <div className="stack">
           <ChoiceGroup
             name="contact"
+            columns={1}
             legend={tr('contact.who')}
             options={contacts.map((c) => ({ value: c.id, label: `${c.name} · ${c.phone}` }))}
             value={contactId}
@@ -51,6 +53,7 @@ export default function TrustedContactScreen() {
           />
           <ChoiceGroup
             name="message"
+            columns={1}
             legend={tr('contact.choose')}
             options={TEMPLATES.map((id) => ({ value: id, label: tr(templateKey(id)) }))}
             value={templateId}
@@ -70,11 +73,11 @@ export default function TrustedContactScreen() {
           </div>
         </aside>
       </div>
-      <div className="row">
+      <div className="actions">
         <Button onClick={() => go('rights')}>
           <ArrowLeft size={24} aria-hidden="true" /> {tr('help.back')}
         </Button>
-        <Button onClick={() => go('ussd')}>
+        <Button variant="primary" onClick={() => go('ussd')}>
           {tr('contact.ussd')} <ArrowRight size={24} aria-hidden="true" />
         </Button>
       </div>

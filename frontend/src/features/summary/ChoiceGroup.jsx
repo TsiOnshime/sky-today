@@ -1,11 +1,11 @@
 // Tick boxes (multiple) or radio buttons (one). No text input anywhere.
 import { CheckSquare, Circle, RadioButton, Square } from '@phosphor-icons/react';
 
-export default function ChoiceGroup({ name, legend, options, value, multiple = false, onChange }) {
+export default function ChoiceGroup({ name, legend, options, value, multiple = false, columns = 2, onChange }) {
   return (
     <fieldset className="choices">
       <legend>{legend}</legend>
-      <div className="choice-grid">
+      <div className={`choice-grid cols-${columns}`}>
         {options.map((o) => {
           const checked = multiple ? value.includes(o.value) : value === o.value;
           const On = multiple ? CheckSquare : RadioButton;

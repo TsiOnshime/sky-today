@@ -36,7 +36,7 @@ export const optionKey = {
 
 // The card and the QR code are both built from these lines, so they always match.
 // Anything she left blank is left out.
-export function summaryLines(form, tr, languageNames) {
+export function summaryRows(form, tr, languageNames) {
   const label = (field, v) => tr(optionKey[field](v));
   const list = (field) => form[field].map((v) => label(field, v)).join(', ');
   const one = (field) => (form[field] ? label(field, form[field]) : '');
@@ -52,7 +52,10 @@ export function summaryLines(form, tr, languageNames) {
     ['age', one('age')],
   ]
     .filter(([, value]) => value)
-    .map(([field, value]) => `${tr(`summary.field.${field}`)}: ${value}`);
+    .map(([field, value]) => ({ label: tr(`summary.field.${field}`), value }));
 }
+
+export const summaryLines = (form, tr, languageNames) =>
+  summaryRows(form, tr, languageNames).map((r) => `${r.label}: ${r.value}`);
 
 export const summaryText = (title, lines) => [title, ...lines].join('\n');
