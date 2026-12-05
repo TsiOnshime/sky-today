@@ -115,8 +115,8 @@
       "medical_care",
       "one_stop_centre"
     ],
-    "region": "Sample Zone A",
-    "address": "SYNTHETIC address, Sample Zone A",
+    "region": "Addis Ababa",
+    "address": "SYNTHETIC address, Addis Ababa",
     "hours": {
       "open": "00:00",
       "close": "24:00"
@@ -139,8 +139,8 @@
     "services": [
       "legal_aid"
     ],
-    "region": "Sample Zone A",
-    "address": "SYNTHETIC address, Sample Zone A",
+    "region": "Addis Ababa",
+    "address": "SYNTHETIC address, Addis Ababa",
     "hours": {
       "open": "08:30",
       "close": "17:30"
@@ -164,8 +164,8 @@
       "counselling",
       "child_protection"
     ],
-    "region": "Sample Zone A",
-    "address": "SYNTHETIC address, Sample Zone A",
+    "region": "Addis Ababa",
+    "address": "SYNTHETIC address, Addis Ababa",
     "hours": {
       "open": "08:30",
       "close": "17:30"
@@ -190,8 +190,8 @@
       "shelter",
       "child_protection"
     ],
-    "region": "Sample Zone A",
-    "address": "SYNTHETIC address, Sample Zone A",
+    "region": "Addis Ababa",
+    "address": "SYNTHETIC address, Addis Ababa",
     "hours": {
       "open": "00:00",
       "close": "24:00"
@@ -215,8 +215,8 @@
       "medical_care",
       "one_stop_centre"
     ],
-    "region": "Sample Zone B",
-    "address": "SYNTHETIC address, Sample Zone B",
+    "region": "Oromia",
+    "address": "SYNTHETIC address, Oromia",
     "hours": {
       "open": "00:00",
       "close": "24:00"
@@ -239,8 +239,8 @@
     "services": [
       "legal_aid"
     ],
-    "region": "Sample Zone B",
-    "address": "SYNTHETIC address, Sample Zone B",
+    "region": "Oromia",
+    "address": "SYNTHETIC address, Oromia",
     "hours": {
       "open": "08:30",
       "close": "17:30"
@@ -264,8 +264,8 @@
       "counselling",
       "child_protection"
     ],
-    "region": "Sample Zone B",
-    "address": "SYNTHETIC address, Sample Zone B",
+    "region": "Oromia",
+    "address": "SYNTHETIC address, Oromia",
     "hours": {
       "open": "08:30",
       "close": "17:30"
@@ -290,8 +290,8 @@
       "shelter",
       "child_protection"
     ],
-    "region": "Sample Zone B",
-    "address": "SYNTHETIC address, Sample Zone B",
+    "region": "Oromia",
+    "address": "SYNTHETIC address, Oromia",
     "hours": {
       "open": "00:00",
       "close": "24:00"
