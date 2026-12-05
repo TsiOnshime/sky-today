@@ -1,7 +1,8 @@
 // PIN lock for the decoy. Only one small record is ever saved on the phone:
 //   s = random salt, h = PBKDF2 hash of the PIN, f = wrong tries so far, u = lockout end time.
 // The PIN itself is never stored. Delete everything (lib/wipe.js) clears localStorage, so it removes the PIN too.
-const KEY = "wx.p"; // neutral name on purpose
+export const PIN_KEY = "wx.p"; // neutral name on purpose
+const KEY = PIN_KEY;
 export const PIN_MIN = 4;
 export const PIN_MAX = 6;
 export const MAX_TRIES = 5;

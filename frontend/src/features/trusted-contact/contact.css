@@ -1,0 +1,3 @@
+.tc-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); align-items: end; gap: var(--space-1); }
+.tc-fields label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
+.tc-fields input { width: 100%; min-height: 48px; padding: 0 var(--space-2); font: 400 17px/28px var(--font-body); color: var(--text); background: var(--surface); border: 1px solid var(--outline); border-radius: var(--radius); }

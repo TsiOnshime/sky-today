@@ -20,6 +20,11 @@ SYNTHETIC data only. Keep this repository private.
 
 Commit the generated migration and package-lock.json after the first run.
 
+## Recipe photos
+    python3 scripts/fetch_recipe_photos.py    # once, needs internet; commit the results
+
+The public screen is a recipe page (`features/decoy/`, `data/recipes.json`).
+
 ## Layout
     frontend/src/app/        screen switching, in-memory session
     frontend/src/features/   one folder per feature, one owner each

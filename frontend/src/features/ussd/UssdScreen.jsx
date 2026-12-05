@@ -25,7 +25,7 @@ export default function UssdScreen() {
   };
 
   return (
-    <main className="stack ussd">
+    <main className="stack narrow centered ussd">
       <h1>{tr('ussd.title')}</h1>
       <p><Badge>SIMULATION · SYNTHETIC</Badge></p>
       <p>{tr('ussd.about')}</p>

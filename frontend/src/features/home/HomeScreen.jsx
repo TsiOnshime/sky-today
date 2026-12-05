@@ -1,7 +1,8 @@
 // Landing page after the PIN: every part of the app is one tap away.
-import { Buildings, ChatCircleText, ListChecks, Note, Scales } from '@phosphor-icons/react';
+import { BellRinging, Buildings, ChatCircleText, ListChecks, Note, Scales, UserPlus } from '@phosphor-icons/react';
 import { useSession } from '../../app/session.jsx';
 import ScreenTools from '../../components/ScreenTools.jsx';
+import { getAlarm } from '../../lib/alarm.js';
 import { t } from '../../lib/i18n.js';
 import './home.css';
 
@@ -11,6 +12,7 @@ const TILES = [
   ['ai', 'ai', ChatCircleText],
   ['summary', 'summary', Note],
   ['rights', 'rights', Scales],
+  ['contact', 'contact', UserPlus],
 ];
 
 export default function HomeScreen() {
@@ -22,6 +24,9 @@ export default function HomeScreen() {
         <h1>{tr('home.title')}</h1>
         <ScreenTools />
       </div>
+      <button type="button" className="btn-emergency home-alarm" onClick={() => go('alarm')}>
+        <BellRinging size={28} aria-hidden="true" /> {tr(getAlarm() ? 'alarm.on' : 'alarm.title')}
+      </button>
       <div className="home-grid">
         {TILES.map(([key, screen, Icon]) => (
           <button key={key} type="button" className="home-tile" onClick={() => go(screen)}>

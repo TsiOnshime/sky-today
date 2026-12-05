@@ -47,7 +47,7 @@ export default function AiGuideScreen() {
   const allowed = aiAllowed(session.triage.age);
 
   return (
-    <main className="stack narrow">
+    <main className="stack narrow centered">
       <h1>{tr('ai.title')}</h1>
       <div className="row">
         <Button variant="primary" onClick={() => go('directory')}>{tr('help.talk')}</Button>

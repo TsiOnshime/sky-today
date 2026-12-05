@@ -12,7 +12,7 @@ export default function ClosingScreen() {
   const { session, reset } = useSession();
   const tr = (key) => t(session.language, key);
   return (
-    <main className="stack narrow">
+    <main className="stack narrow centered">
       <h1>{tr('closing.title')}</h1>
       <p>{tr('closing.body')}</p>
       <Banner tone="warning">{tr('danger.history')}</Banner>

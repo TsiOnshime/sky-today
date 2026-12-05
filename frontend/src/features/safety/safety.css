@@ -2,3 +2,10 @@
 .safety-bar .quick-exit { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .safety-confirm { display: flex; flex-direction: column; gap: var(--space-1); max-width: 1120px; margin: 0 auto var(--space-1); padding: var(--space-2); border: 2px solid var(--outline); border-radius: var(--radius-lg); background: var(--warning); color: var(--on-warning); }
 @media (max-width: 600px) { .safety-bar { position: static; } .safety-bar .quick-exit { position: fixed; top: 8px; right: 8px; z-index: 20; } .safety-line { padding-right: 150px; } }
+.safety-bar .safety-contact { background: var(--pale); border-color: var(--primary); color: var(--on-pale); }
+.safety-bar .safety-contact[aria-current='page'] { border-width: 2px; }
+@media (max-width: 600px) {
+  .safety-bar .safety-actions { display: grid; align-items: stretch; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.2fr); width: 100%; }
+  .safety-bar .safety-actions > button:not(.quick-exit) { flex-direction: column; gap: 2px; padding: 4px; font-size: 12px; line-height: 16px; }
+  .safety-bar .safety-actions > .language-switch { width: 100%; padding: 0 4px; font-size: 12px; }
+}

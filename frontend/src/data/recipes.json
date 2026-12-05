@@ -1,0 +1,987 @@
+{
+ "hero": "food-spread-at-an-ethiopian-restaurant-addis-aba.jpg",
+ "text": {
+  "en": {
+   "brand": "Tilla",
+   "title": "Explore Recipes",
+   "intro": "Search by dish or ingredient. Choose any recipe to see its ingredients and step-by-step preparation.",
+   "explore": "Explore Recipes",
+   "saved": "My Collection",
+   "search": "Search lentils, berbere, injera...",
+   "searchLabel": "Search recipes",
+   "categories": "Recipe categories",
+   "all": "All Recipes",
+   "view": "View ingredients & steps",
+   "ingredients": "Ingredients",
+   "steps": "Step-by-step",
+   "close": "Close recipe details",
+   "save": "Save to my collection",
+   "unsave": "Remove from my collection",
+   "empty": "No recipes found. Try another search or category.",
+   "kitchen": "Tilla Kitchen",
+   "about": "Home-kitchen interpretations. Ingredients and methods vary by family and region."
+   
+  }
+ },
+ "recipes": [
+  {
+   "name": "Doro Wat",
+   "category": "Main dishes",
+   "tag": "Chicken",
+   "time": "90 min",
+   "desc": "A slow-cooked chicken stew with berbere, onions and eggs.",
+   "ingredients": [
+    "Chicken pieces",
+    "3 onions",
+    "3 tbsp berbere",
+    "niter kibbeh",
+    "garlic",
+    "ginger",
+    "2 boiled eggs",
+    "lemon",
+    "salt"
+   ],
+   "steps": [
+    "Marinate chicken in lemon and salt for 20 minutes",
+    "Slowly cook finely chopped onions until deeply softened",
+    "Add niter kibbeh, berbere, garlic and ginger",
+    "Stir in a little water, then add chicken",
+    "Simmer gently until tender, adding water as needed",
+    "Add boiled eggs for the final 10 minutes and serve with injera."
+   ],
+   "photo": "addis-abeba-cuisine-ethiopienne-10.jpg"
+  },
+  {
+   "name": "Shiro Wot",
+   "category": "Main dishes",
+   "tag": "Vegan",
+   "time": "35 min",
+   "desc": "Silky chickpea-flour stew seasoned with garlic and berbere.",
+   "ingredients": [
+    "1 cup shiro flour",
+    "1 onion",
+    "2 tbsp oil or niter kibbeh",
+    "berbere",
+    "garlic",
+    "water",
+    "salt"
+   ],
+   "steps": [
+    "Cook minced onion in a pot until soft",
+    "Add oil, garlic and berbere",
+    "Whisk shiro flour with cool water into a smooth paste",
+    "Pour in gradually, stirring constantly",
+    "Add hot water to reach a thick stew consistency and simmer 10–15 minutes",
+    "Finish with a little oil."
+   ],
+   "photo": "taita-and-shiro.jpg"
+  },
+  {
+   "name": "Misir Wot",
+   "category": "Main dishes",
+   "tag": "Vegan",
+   "time": "45 min",
+   "desc": "Red lentils simmered in a warmly spiced berbere sauce.",
+   "ingredients": [
+    "1 cup red lentils",
+    "2 onions",
+    "2 tbsp oil",
+    "2 tbsp berbere",
+    "garlic",
+    "ginger",
+    "3 cups water",
+    "salt"
+   ],
+   "steps": [
+    "Rinse lentils",
+    "Cook finely chopped onions until soft and lightly golden",
+    "Add oil, berbere, garlic and ginger; stir for 2 minutes",
+    "Add lentils and water",
+    "Simmer, stirring occasionally, until lentils are soft and creamy",
+    "Adjust salt and thickness."
+   ],
+   "photo": "kik-alicha-misir-gomen-and-tikil-gomen.jpg"
+  },
+  {
+   "name": "Tibs",
+   "category": "Main dishes",
+   "tag": "Meat",
+   "time": "25 min",
+   "desc": "Quickly sautéed beef with onions, peppers and aromatic spices.",
+   "ingredients": [
+    "500 g beef cubes",
+    "1 onion",
+    "2 green peppers",
+    "2 tomatoes",
+    "garlic",
+    "rosemary",
+    "oil",
+    "salt",
+    "black pepper"
+   ],
+   "steps": [
+    "Heat a wide pan until hot",
+    "Add oil and brown beef in batches",
+    "Add onion and cook until softened",
+    "Stir in garlic, tomatoes and peppers",
+    "Season with rosemary, salt and pepper; cook until beef reaches your preferred doneness",
+    "Serve hot."
+   ],
+   "photo": "tibs-1.jpg"
+  },
+  {
+   "name": "Kitfo",
+   "category": "Main dishes",
+   "tag": "Meat",
+   "time": "20 min",
+   "desc": "A celebrated minced beef dish mixed with mitmita and spiced butter.",
+   "ingredients": [
+    "300 g very fresh lean beef",
+    "3 tbsp niter kibbeh",
+    "1–2 tsp mitmita",
+    "cardamom",
+    "salt; ayib and gomen to serve"
+   ],
+   "steps": [
+    "Use beef from a trusted source and keep it chilled",
+    "Finely mince with a clean knife",
+    "Warm niter kibbeh gently with mitmita, cardamom and salt",
+    "Fold into the beef",
+    "For safety, cook the mixture gently in a pan if you do not want it raw",
+    "Serve with ayib and gomen."
+   ],
+   "photo": "kitfo-gomen-and-aybe.jpg"
+  },
+  {
+   "name": "Gomen",
+   "category": "Sides",
+   "tag": "Vegan",
+   "time": "30 min",
+   "desc": "Collard greens cooked with garlic, onion and ginger.",
+   "ingredients": [
+    "1 bunch collard greens",
+    "1 onion",
+    "2 cloves garlic",
+    "ginger",
+    "2 tbsp oil",
+    "salt",
+    "lemon"
+   ],
+   "steps": [
+    "Wash greens thoroughly and chop",
+    "Sauté onion in oil until soft",
+    "Add garlic and ginger, then greens",
+    "Cover and cook over medium-low heat, stirring until tender",
+    "Season with salt and a squeeze of lemon."
+   ],
+   "photo": "ayib-and-gomen.jpg"
+  },
+  {
+   "name": "Beyaynetu",
+   "category": "Main dishes",
+   "tag": "Vegan",
+   "time": "60 min",
+   "desc": "A colorful fasting platter of lentils, greens and vegetables on injera.",
+   "ingredients": [
+    "Injera",
+    "shiro",
+    "misir wot",
+    "gomen",
+    "atkilt wat",
+    "azifa or salad; use recipes below"
+   ],
+   "steps": [
+    "Prepare two or more small stews and vegetable sides",
+    "Warm injera on a large platter",
+    "Arrange portions around the surface, leaving the center colorful and varied",
+    "Serve with extra rolled injera."
+   ],
+   "photo": "veggie-combo-at-fassil-restaurant.jpg"
+  },
+  {
+   "name": "Firfir",
+   "category": "Breakfast",
+   "tag": "Vegan",
+   "time": "20 min",
+   "desc": "Torn injera tossed in a spicy tomato and berbere sauce.",
+   "ingredients": [
+    "2 injera",
+    "1 onion",
+    "2 tomatoes",
+    "berbere",
+    "oil",
+    "garlic",
+    "water",
+    "salt"
+   ],
+   "steps": [
+    "Sauté onion in oil until soft",
+    "Add garlic, chopped tomatoes and berbere; cook into a thick sauce",
+    "Add a splash of water",
+    "Tear injera into bite-size pieces, fold through the sauce and warm briefly without letting it turn mushy."
+   ],
+   "photo": "ethiopian-dish.jpg"
+  },
+  {
+   "name": "Chechebsa (Kita Firfir)",
+   "category": "Breakfast",
+   "tag": "Vegetarian",
+   "time": "25 min",
+   "desc": "Torn flatbread pieces coated in spiced butter and berbere.",
+   "ingredients": [
+    "2 cups kita or flatbread",
+    "2 tbsp niter kibbeh",
+    "1 tsp berbere",
+    "pinch salt",
+    "honey or yogurt optional"
+   ],
+   "steps": [
+    "Tear or crumble the flatbread into small pieces",
+    "Melt niter kibbeh in a pan and stir in berbere",
+    "Add bread and toss until evenly coated and warmed",
+    "Serve immediately, with yogurt or honey if desired."
+   ],
+   "photo": "kita-herb-bread.jpg"
+  },
+  {
+   "name": "Genfo",
+   "category": "Breakfast",
+   "tag": "Vegan",
+   "time": "25 min",
+   "desc": "A thick barley or wheat porridge shaped with a well of spiced oil.",
+   "ingredients": [
+    "1 cup barley or wheat flour",
+    "3 cups water",
+    "pinch salt; niter kibbeh",
+    "berbere and oil for the center"
+   ],
+   "steps": [
+    "Bring salted water to a simmer",
+    "Whisk in flour gradually, stirring firmly to avoid lumps",
+    "Keep stirring over low heat until very thick and cooked through",
+    "Shape into a mound, make a well in the center and fill with warm spiced oil and berbere."
+   ],
+   "photo": "ga-at-food.jpg"
+  },
+  {
+   "name": "Azifa",
+   "category": "Sides",
+   "tag": "Vegan",
+   "time": "25 min",
+   "desc": "A refreshing green lentil salad with lemon, mustard and chili.",
+   "ingredients": [
+    "1 cup green lentils",
+    "1 lemon",
+    "1 green chili",
+    "1 tsp mustard",
+    "onion",
+    "salt",
+    "pepper"
+   ],
+   "steps": [
+    "Cook lentils in water until tender but intact; drain and cool",
+    "Finely chop onion and chili",
+    "Mix mustard, lemon juice, salt and pepper",
+    "Toss everything together and chill briefly before serving."
+   ],
+   "photo": "ethiopian-medley.jpg"
+  },
+  {
+   "name": "Atkilt Wat",
+   "category": "Sides",
+   "tag": "Vegan",
+   "time": "40 min",
+   "desc": "A mild cabbage, carrot and potato stew with turmeric.",
+   "ingredients": [
+    "½ cabbage",
+    "2 potatoes",
+    "2 carrots",
+    "1 onion",
+    "garlic",
+    "turmeric",
+    "oil",
+    "salt"
+   ],
+   "steps": [
+    "Slice vegetables",
+    "Soften onion in oil, add garlic and turmeric",
+    "Add carrots and potatoes with a little water; cover and cook until nearly tender",
+    "Add cabbage and cook until soft but not falling apart",
+    "Season to taste."
+   ],
+   "photo": "kik-alicha-misir-gomen-and-tikil-gomen.jpg"
+  },
+  {
+   "name": "Kik Alicha",
+   "category": "Main dishes",
+   "tag": "Vegan",
+   "time": "50 min",
+   "desc": "Yellow split peas simmered with turmeric, garlic and ginger.",
+   "ingredients": [
+    "1 cup yellow split peas",
+    "1 onion",
+    "garlic",
+    "ginger",
+    "turmeric",
+    "oil",
+    "3 cups water",
+    "salt"
+   ],
+   "steps": [
+    "Rinse and soak peas if time allows",
+    "Simmer in water until beginning to soften",
+    "Sauté onion in oil, add garlic, ginger and turmeric",
+    "Stir this mixture into the peas and cook until creamy and tender",
+    "Add water as needed."
+   ],
+   "photo": "kik-alicha-misir-gomen-and-tikil-gomen.jpg"
+  },
+  {
+   "name": "Alicha Siga Wot",
+   "category": "Main dishes",
+   "tag": "Meat",
+   "time": "75 min",
+   "desc": "A gentle beef stew seasoned with turmeric rather than hot berbere.",
+   "ingredients": [
+    "500 g beef",
+    "2 onions",
+    "garlic",
+    "ginger",
+    "turmeric",
+    "oil or niter kibbeh",
+    "potatoes optional",
+    "salt"
+   ],
+   "steps": [
+    "Cook chopped onions slowly until soft",
+    "Add oil, garlic, ginger and turmeric",
+    "Add beef cubes and stir to coat",
+    "Pour in water to partly cover and simmer until tender",
+    "Add potatoes near the end if using; season and serve."
+   ],
+   "photo": "mutton-tibs-and-injera.jpg"
+  },
+  {
+   "name": "Sega Wot (Key Wot)",
+   "category": "Main dishes",
+   "tag": "Meat",
+   "time": "80 min",
+   "desc": "A rich red beef stew with berbere and slow-cooked onions.",
+   "ingredients": [
+    "500 g beef cubes",
+    "3 onions",
+    "berbere",
+    "niter kibbeh",
+    "garlic",
+    "ginger",
+    "salt",
+    "water"
+   ],
+   "steps": [
+    "Cook onions slowly until deeply reduced",
+    "Add niter kibbeh and berbere; cook gently to bloom the spices",
+    "Add garlic, ginger and beef",
+    "Stir well, add a little water and simmer covered until beef is tender, stirring occasionally."
+   ],
+   "photo": "siga-tibs.jpg"
+  },
+  {
+   "name": "Awaze Tibs",
+   "category": "Main dishes",
+   "tag": "Meat",
+   "time": "30 min",
+   "desc": "Pan-seared beef tossed with awaze, onions and peppers.",
+   "ingredients": [
+    "500 g beef strips",
+    "1 onion",
+    "1 green pepper",
+    "2 tbsp awaze",
+    "garlic",
+    "oil",
+    "salt"
+   ],
+   "steps": [
+    "Sear beef strips in a very hot pan in batches",
+    "Add onion and pepper and toss until just softened",
+    "Stir awaze with a spoonful of water and garlic, then coat the beef",
+    "Cook briefly and serve sizzling."
+   ],
+   "photo": "shekla-tibs.jpg"
+  },
+  {
+   "name": "Zilzil Tibs",
+   "category": "Main dishes",
+   "tag": "Meat",
+   "time": "30 min",
+   "desc": "Long strips of beef sautéed with rosemary, onion and peppers.",
+   "ingredients": [
+    "400 g beef strips",
+    "onion",
+    "green pepper",
+    "tomato",
+    "rosemary",
+    "garlic",
+    "oil",
+    "salt"
+   ],
+   "steps": [
+    "Cut beef into thin strips",
+    "Sear in hot oil until browned",
+    "Add onion, garlic and rosemary",
+    "Add tomato and green pepper and cook until the vegetables soften while the beef stays juicy."
+   ],
+   "photo": "kulalit-tibs.jpg"
+  },
+  {
+   "name": "Gored Gored",
+   "category": "Main dishes",
+   "tag": "Meat",
+   "time": "20 min",
+   "desc": "Tender cubes of beef dressed with spiced butter and mitmita.",
+   "ingredients": [
+    "300 g very fresh beef",
+    "niter kibbeh",
+    "mitmita",
+    "salt",
+    "cardamom; injera to serve"
+   ],
+   "steps": [
+    "Use fresh beef from a trusted butcher and keep it chilled",
+    "Cut into small cubes",
+    "Warm niter kibbeh with mitmita, salt and cardamom",
+    "Toss beef in the seasoned butter",
+    "For a cooked version, sear the cubes to your preferred doneness."
+   ],
+   "photo": "gored-gored-plate-july-2019.jpg"
+  },
+  {
+   "name": "Dulet",
+   "category": "Main dishes",
+   "tag": "Meat",
+   "time": "35 min",
+   "desc": "A finely chopped offal and beef dish with herbs and warm spices.",
+   "ingredients": [
+    "250 g beef",
+    "150 g cleaned liver or tripe",
+    "onion",
+    "garlic",
+    "mitmita",
+    "cardamom",
+    "niter kibbeh",
+    "salt"
+   ],
+   "steps": [
+    "Clean and cook any offal thoroughly before chopping",
+    "Finely chop cooked meat and liver",
+    "Sauté onion in niter kibbeh, add garlic and spices, then fold in the meat",
+    "Heat through and serve hot."
+   ],
+   "photo": "pepper-rolled-raw-meat.jpg"
+  },
+  {
+   "name": "Doro Tibs",
+   "category": "Main dishes",
+   "tag": "Chicken",
+   "time": "30 min",
+   "desc": "Chicken pieces sautéed with onion, tomato and rosemary.",
+   "ingredients": [
+    "500 g boneless chicken",
+    "onion",
+    "tomato",
+    "green pepper",
+    "garlic",
+    "rosemary",
+    "oil",
+    "salt"
+   ],
+   "steps": [
+    "Cut chicken into bite-size pieces",
+    "Brown in a hot pan with oil",
+    "Add onion, garlic and rosemary; stir until fragrant",
+    "Add tomato and pepper and cook until chicken is fully cooked and vegetables soften."
+   ],
+   "photo": "addis-abeba-cuisine-ethiopienne-11.jpg"
+  },
+  {
+   "name": "Fasolia",
+   "category": "Sides",
+   "tag": "Vegan",
+   "time": "35 min",
+   "desc": "Green beans and carrots cooked with onion and tomato.",
+   "ingredients": [
+    "250 g green beans",
+    "2 carrots",
+    "1 onion",
+    "tomato",
+    "garlic",
+    "oil",
+    "salt",
+    "pepper"
+   ],
+   "steps": [
+    "Cut beans and carrots into similar lengths",
+    "Sauté onion in oil, add garlic and tomato",
+    "Add vegetables with a splash of water",
+    "Cover and cook until tender-crisp; season with salt and pepper."
+   ],
+   "photo": "ethiopian-home-cooked-meal.jpg"
+  },
+  {
+   "name": "Yataklete Kilkil",
+   "category": "Sides",
+   "tag": "Vegan",
+   "time": "45 min",
+   "desc": "A colorful mixed vegetable stew with potatoes, carrots and beans.",
+   "ingredients": [
+    "Potatoes",
+    "carrots",
+    "green beans",
+    "cabbage",
+    "onion",
+    "garlic",
+    "turmeric",
+    "oil",
+    "salt"
+   ],
+   "steps": [
+    "Cut vegetables into even pieces",
+    "Soften onion in oil, add garlic and turmeric",
+    "Add firm vegetables first with a little water; cover and simmer",
+    "Add beans and cabbage later",
+    "Cook until tender and season."
+   ],
+   "photo": "ethiopian-traditional-meal.jpg"
+  },
+  {
+   "name": "Timatim Fitfit",
+   "category": "Sides",
+   "tag": "Vegan",
+   "time": "15 min",
+   "desc": "A bright tomato salad folded with pieces of injera.",
+   "ingredients": [
+    "3 tomatoes",
+    "½ onion",
+    "green chili",
+    "lemon",
+    "oil",
+    "salt",
+    "injera"
+   ],
+   "steps": [
+    "Dice tomatoes and onion; finely chop chili",
+    "Mix with lemon juice, oil and salt",
+    "Tear injera into small pieces and fold through just before serving so it keeps some texture."
+   ],
+   "photo": "ethiopian-food-makes-me-happy.jpg"
+  },
+  {
+   "name": "Sambusa",
+   "category": "Snacks",
+   "tag": "Vegan",
+   "time": "45 min",
+   "desc": "Crisp triangular pastries filled with spiced lentils.",
+   "ingredients": [
+    "Sambusa wrappers or thin pastry",
+    "1 cup cooked lentils",
+    "onion",
+    "berbere",
+    "cumin",
+    "oil",
+    "flour-water paste"
+   ],
+   "steps": [
+    "Cook onion with berbere and cumin, then stir in cooked lentils and cool",
+    "Fill wrappers and fold into triangles, sealing edges with flour-water paste",
+    "Shallow-fry or bake until crisp and golden."
+   ],
+   "photo": "ethiopian-sambusa.jpg"
+  },
+  {
+   "name": "Dabo Kolo",
+   "category": "Snacks",
+   "tag": "Vegan",
+   "time": "50 min",
+   "desc": "Crunchy bite-size seasoned dough pieces, perfect with coffee.",
+   "ingredients": [
+    "2 cups flour",
+    "2 tbsp oil",
+    "1 tsp sugar",
+    "salt",
+    "berbere or black sesame",
+    "water"
+   ],
+   "steps": [
+    "Mix flour, oil, sugar, salt and optional spice",
+    "Add water gradually to form a firm dough",
+    "Roll into thin ropes and cut into tiny pieces",
+    "Bake on a tray at 180°C, turning once, until crisp and golden."
+   ],
+   "photo": "dabo-kolo-an-ethiopian-dish-afrika-studiecentrum.jpg"
+  },
+  {
+   "name": "Kita",
+   "category": "Breads",
+   "tag": "Vegetarian",
+   "time": "30 min",
+   "desc": "A simple pan-cooked flatbread often served with honey or stew.",
+   "ingredients": [
+    "2 cups wheat flour",
+    "½ tsp salt",
+    "¾ cup water",
+    "1 tbsp oil; optional nigella or herbs"
+   ],
+   "steps": [
+    "Mix flour and salt",
+    "Add water gradually and knead into a soft dough",
+    "Rest 10 minutes, then flatten into a thick round",
+    "Cook in a lightly oiled skillet over medium-low heat, turning until browned and cooked through."
+   ],
+   "photo": "kita-herb-bread.jpg"
+  },
+  {
+   "name": "Injera",
+   "category": "Breads",
+   "tag": "Vegan",
+   "time": "2–3 days",
+   "desc": "The tangy, spongy teff flatbread at the heart of many Ethiopian meals.",
+   "ingredients": [
+    "2 cups teff flour",
+    "2½ cups water",
+    "pinch salt; starter optional"
+   ],
+   "steps": [
+    "Whisk teff flour and water into a pourable batter",
+    "Cover and ferment at room temperature until pleasantly sour and bubbly, usually 1–3 days depending on warmth",
+    "Stir, add salt and water to thin",
+    "Pour a thin circle onto a hot nonstick mitad or skillet, cover and cook until bubbles set and the top is dry; do not flip."
+   ],
+   "photo": "injera-during-easter-time-lalibela-ethiopia.jpg"
+  },
+  {
+   "name": "Fetira",
+   "category": "Breakfast",
+   "tag": "Vegetarian",
+   "time": "35 min",
+   "desc": "Flaky pan-fried layered flatbread, often served with honey or eggs.",
+   "ingredients": [
+    "2 cups flour",
+    "water",
+    "salt",
+    "oil or clarified butter",
+    "1 egg optional",
+    "honey"
+   ],
+   "steps": [
+    "Mix flour, water and salt into a smooth dough; rest 20 minutes",
+    "Divide and roll very thin, brush with oil, fold into layers and coil",
+    "Rest, flatten gently and pan-fry on both sides until golden and flaky",
+    "Serve with honey or scrambled egg."
+   ],
+   "photo": "bouffe-abyssinienne-img-1835.jpg"
+  },
+  {
+   "name": "Chechebsa with Honey",
+   "category": "Breakfast",
+   "tag": "Vegetarian",
+   "time": "20 min",
+   "desc": "A sweet variation of shredded kita with warm butter and honey.",
+   "ingredients": [
+    "2 pieces kita",
+    "2 tbsp niter kibbeh or butter",
+    "1 tbsp honey",
+    "pinch cardamom"
+   ],
+   "steps": [
+    "Tear kita into small pieces",
+    "Warm butter with a pinch of cardamom",
+    "Toss bread through the butter until warmed, then drizzle with honey and serve."
+   ],
+   "photo": "kita-herb-bread.jpg"
+  },
+  {
+   "name": "Fosolia Salad",
+   "category": "Sides",
+   "tag": "Vegan",
+   "time": "20 min",
+   "desc": "A lemony bean salad with onion, tomato and fresh herbs.",
+   "ingredients": [
+    "2 cups cooked white beans",
+    "tomato",
+    "red onion",
+    "lemon",
+    "olive oil",
+    "parsley",
+    "salt"
+   ],
+   "steps": [
+    "Rinse and drain cooked beans",
+    "Dice tomato and onion",
+    "Whisk lemon juice, oil and salt",
+    "Toss with beans and herbs; let stand 10 minutes for the flavors to mingle."
+   ],
+   "photo": "ethiopian-medley.jpg"
+  },
+  {
+   "name": "Asa Tibs",
+   "category": "Main dishes",
+   "tag": "Fish",
+   "time": "25 min",
+   "desc": "Fish pieces pan-fried with garlic, lemon and green pepper.",
+   "ingredients": [
+    "500 g firm fish fillet",
+    "garlic",
+    "lemon",
+    "green pepper",
+    "onion",
+    "oil",
+    "salt",
+    "black pepper"
+   ],
+   "steps": [
+    "Pat fish dry and cut into chunks",
+    "Season with lemon, salt and pepper",
+    "Sear in hot oil until golden and cooked through",
+    "Add onion, garlic and green pepper; sauté briefly and serve immediately."
+   ],
+   "photo": "fried-fish-served-with-vegetables-and-bread-on-a.jpg"
+  },
+  {
+   "name": "Asa Wot",
+   "category": "Main dishes",
+   "tag": "Fish",
+   "time": "40 min",
+   "desc": "A spicy fish stew with tomato, onion and berbere.",
+   "ingredients": [
+    "500 g firm fish",
+    "2 onions",
+    "tomato",
+    "berbere",
+    "garlic",
+    "ginger",
+    "oil",
+    "lemon",
+    "salt"
+   ],
+   "steps": [
+    "Cook onion slowly in oil until soft",
+    "Add berbere, garlic and ginger and cook briefly",
+    "Add chopped tomato and water to make a sauce",
+    "Simmer until thick, then gently add fish pieces and cook until just opaque and flaky."
+   ],
+   "photo": "raw-fish-with-spicy-sauce-and-bread.jpg"
+  },
+  {
+   "name": "Ayib",
+   "category": "Sides",
+   "tag": "Vegetarian",
+   "time": "25 min",
+   "desc": "Mild fresh Ethiopian cheese served alongside spicy stews.",
+   "ingredients": [
+    "1 litre whole milk",
+    "2–3 tbsp lemon juice or vinegar",
+    "pinch salt"
+   ],
+   "steps": [
+    "Heat milk slowly until steaming but not boiling",
+    "Stir in lemon juice a little at a time until curds separate",
+    "Rest 5 minutes, strain through clean cheesecloth and drain to your preferred texture",
+    "Salt lightly and chill."
+   ],
+   "photo": "ayib-and-gomen.jpg"
+  },
+  {
+   "name": "Coffee Ceremony (Buna)",
+   "category": "Drinks",
+   "tag": "Vegan",
+   "time": "25 min",
+   "desc": "Freshly roasted and brewed coffee served as a moment of hospitality.",
+   "ingredients": [
+    "Green coffee beans or freshly ground coffee",
+    "water",
+    "sugar optional",
+    "incense optional"
+   ],
+   "steps": [
+    "If using green beans, rinse and roast in a dry pan, stirring until fragrant",
+    "Cool slightly and grind finely",
+    "Bring water to a boil in a jebena, add grounds and simmer gently",
+    "Let grounds settle, then pour carefully into small cups."
+   ],
+   "photo": "ethiopian-coffee-ceremony-011.jpg"
+  },
+  {
+   "name": "Tej",
+   "category": "Drinks",
+   "tag": "Vegan",
+   "time": "Fermentation",
+   "desc": "A traditional honey wine with a floral, gently tart profile.",
+   "ingredients": [
+    "Honey",
+    "clean water",
+    "gesho leaves or gesho sticks",
+    "clean fermentation vessel"
+   ],
+   "steps": [
+    "Dissolve honey in clean water and add gesho",
+    "Cover with a breathable cloth and ferment in a sanitized vessel, monitoring closely",
+    "Strain when the flavor is balanced and fermentation has slowed",
+    "For food safety, use a tested fermentation method and never seal an actively fermenting vessel."
+   ],
+   "photo": "food-for-the-holidays.jpg"
+  },
+  {
+   "name": "Berbere",
+   "category": "Pantry",
+   "tag": "Vegan",
+   "time": "15 min",
+   "desc": "A fragrant spice blend used to build warmth and depth in stews.",
+   "ingredients": [
+    "Dried red chilies",
+    "paprika",
+    "cayenne",
+    "fenugreek",
+    "coriander",
+    "cumin",
+    "cardamom",
+    "cloves",
+    "allspice",
+    "ginger",
+    "cinnamon",
+    "salt"
+   ],
+   "steps": [
+    "Toast whole spices lightly until aromatic and cool",
+    "Grind with dried chilies and paprika",
+    "Mix in ground ginger, cinnamon and salt",
+    "Store airtight away from heat and light; adjust chili to taste."
+   ],
+   "photo": "spice-cooperative.jpg"
+  }
+ ],
+ "photos": [
+  {
+   "source": "Food spread at an Ethiopian restaurant, Addis Ababa.JPG",
+   "file": "food-spread-at-an-ethiopian-restaurant-addis-aba.jpg"
+  },
+  {
+   "source": "Addis-Abeba-Cuisine éthiopienne (10).jpg",
+   "file": "addis-abeba-cuisine-ethiopienne-10.jpg"
+  },
+  {
+   "source": "Taita and shiro.jpg",
+   "file": "taita-and-shiro.jpg"
+  },
+  {
+   "source": "KIK ALICHA, MISIR, GOMEN and TIKIL GOMEN.jpg",
+   "file": "kik-alicha-misir-gomen-and-tikil-gomen.jpg"
+  },
+  {
+   "source": "Tibs 1.jpg",
+   "file": "tibs-1.jpg"
+  },
+  {
+   "source": "Kitfo, gomen and aybe.jpg",
+   "file": "kitfo-gomen-and-aybe.jpg"
+  },
+  {
+   "source": "Ayib and gomen.jpg",
+   "file": "ayib-and-gomen.jpg"
+  },
+  {
+   "source": "Veggie combo at Fassil Restaurant.jpg",
+   "file": "veggie-combo-at-fassil-restaurant.jpg"
+  },
+  {
+   "source": "Ethiopian dish.jpg",
+   "file": "ethiopian-dish.jpg"
+  },
+  {
+   "source": "Kita herb bread.jpg",
+   "file": "kita-herb-bread.jpg"
+  },
+  {
+   "source": "Ga'at food.jpg",
+   "file": "ga-at-food.jpg"
+  },
+  {
+   "source": "Ethiopian medley.JPG",
+   "file": "ethiopian-medley.jpg"
+  },
+  {
+   "source": "Mutton tibs and injera.jpg",
+   "file": "mutton-tibs-and-injera.jpg"
+  },
+  {
+   "source": "Siga Tibs.jpg",
+   "file": "siga-tibs.jpg"
+  },
+  {
+   "source": "Shekla tibs.jpg",
+   "file": "shekla-tibs.jpg"
+  },
+  {
+   "source": "Kulalit Tibs.jpg",
+   "file": "kulalit-tibs.jpg"
+  },
+  {
+   "source": "Gored gored plate, July 2019.jpg",
+   "file": "gored-gored-plate-july-2019.jpg"
+  },
+  {
+   "source": "Pepper rolled raw meat.JPG",
+   "file": "pepper-rolled-raw-meat.jpg"
+  },
+  {
+   "source": "Addis-Abeba-Cuisine éthiopienne (11).jpg",
+   "file": "addis-abeba-cuisine-ethiopienne-11.jpg"
+  },
+  {
+   "source": "Ethiopian home cooked meal.jpg",
+   "file": "ethiopian-home-cooked-meal.jpg"
+  },
+  {
+   "source": "Ethiopian Traditional Meal.JPG",
+   "file": "ethiopian-traditional-meal.jpg"
+  },
+  {
+   "source": "Ethiopian food makes me happy.JPG",
+   "file": "ethiopian-food-makes-me-happy.jpg"
+  },
+  {
+   "source": "Ethiopian Sambusa.jpg",
+   "file": "ethiopian-sambusa.jpg"
+  },
+  {
+   "source": "Dabo kolo, an Ethiopian dish - Afrika-Studiecentrum Leiden - 23 juni 2022.jpg",
+   "file": "dabo-kolo-an-ethiopian-dish-afrika-studiecentrum.jpg"
+  },
+  {
+   "source": "Injera (during Easter Time, Lalibela, Ethiopia).JPG",
+   "file": "injera-during-easter-time-lalibela-ethiopia.jpg"
+  },
+  {
+   "source": "Bouffe-abyssinienne-img 1835.jpg",
+   "file": "bouffe-abyssinienne-img-1835.jpg"
+  },
+  {
+   "source": "Fried fish served with vegetables and bread on a Lake Tana island..jpg",
+   "file": "fried-fish-served-with-vegetables-and-bread-on-a.jpg"
+  },
+  {
+   "source": "Raw fish with spicy sauce and bread.jpg",
+   "file": "raw-fish-with-spicy-sauce-and-bread.jpg"
+  },
+  {
+   "source": "Ethiopian Coffee Ceremony 011.jpg",
+   "file": "ethiopian-coffee-ceremony-011.jpg"
+  },
+  {
+   "source": "Food for the Holidays.JPG",
+   "file": "food-for-the-holidays.jpg"
+  },
+  {
+   "source": "Spice Cooperative.JPG",
+   "file": "spice-cooperative.jpg"
+  }
+ ]
+}

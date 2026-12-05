@@ -1,6 +1,6 @@
 // Owner: Beamlak. Shown on every real screen. Leaving unmounts that screen, which drops its
 // local state (typed text, summary, QR) and stops audio and requests.
-import { EyeSlash, House, Lock, ShieldCheck, Trash } from '@phosphor-icons/react';
+import { House, Lock, ShieldCheck, SignOut, Trash, UserPlus } from '@phosphor-icons/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useSession } from '../../app/session.jsx';
@@ -82,20 +82,24 @@ export default function SafetyBar() {
     <header className="safety-bar">
       <div className="safety-inner">
         <span className="safety-line"><ShieldCheck size={24} aria-hidden="true" /> {tr('safety.line')}</span>
-        <div className="row">
+        <div className="row safety-actions">
           <button type="button" onClick={() => go('home')}><House size={20} aria-hidden="true" /> {tr('safety.home')}</button>
+          <button type="button" className="safety-contact" aria-current={session.screen === 'contact' ? 'page' : undefined}
+            onClick={() => go('contact')}><UserPlus size={20} aria-hidden="true" /> {tr('home.contact')}</button>
           <button type="button" onClick={leave}><Lock size={20} aria-hidden="true" /> {tr('safety.lock')}</button>
           <button type="button" onClick={() => setAsking(true)}><Trash size={20} aria-hidden="true" /> {tr('safety.delete')}</button>
           <LanguageSwitch />
           <button type="button" className="quick-exit" onClick={leave} onPointerDown={press} onPointerUp={release}
             onPointerLeave={release} onPointerCancel={release} onContextMenu={(e) => e.preventDefault()}>
-            <EyeSlash size={20} aria-hidden="true" /> {tr('safety.exit')}
+            <SignOut size={20} aria-hidden="true" /> {tr('safety.exit')}
           </button>
         </div>
       </div>
       {asking && (
         <div className="safety-confirm" role="alertdialog" aria-label={tr('safety.delete')}>
-          <p>{tr('safety.confirm')}</p>
+          <p><strong>{tr('safety.confirm')}</strong></p>
+          <p className="small">{tr('wipe.removes')}</p>
+          <p className="small">{tr('wipe.keeps')}</p>
           <div className="row">
             <button type="button" className="btn-primary" onClick={erase}>{tr('safety.yes')}</button>
             <button type="button" autoFocus onClick={() => setAsking(false)}>{tr('safety.cancel')}</button>

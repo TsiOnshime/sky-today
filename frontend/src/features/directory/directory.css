@@ -1,0 +1,17 @@
+.dir-lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--space-2); }
+.dir-line { display: flex; flex-direction: column; gap: var(--space-1); }
+.dir-line .btn { margin-top: auto; }
+.dir-chips { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+main.sk .dir-chips button { border-radius: var(--radius-full); padding: var(--space-1) 20px; }
+main.sk .dir-chips button[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.dir-checks { display: flex; flex-wrap: wrap; column-gap: var(--space-3); }
+.dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: var(--space-2); }
+.svc { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); }
+main.sk .svc p.svc-type { margin-bottom: calc(-1 * var(--space-1)); font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-muted); }
+.svc-facts { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; padding-top: var(--space-2); border-top: 1px solid var(--divider); font-size: 14px; line-height: 20px; }
+.svc-facts div { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: var(--space-1); }
+.svc-facts svg { grid-row: span 2; color: var(--primary); }
+.svc-facts dt { color: var(--text-muted); }
+.svc-facts dd { margin: 0; overflow-wrap: anywhere; }
+.svc-actions { display: flex; flex-direction: column; gap: var(--space-1); margin-top: auto; }
+.svc-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-1); }

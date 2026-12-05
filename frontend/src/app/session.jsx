@@ -9,6 +9,7 @@ export const initialSession = {
   triage: { safe: null, needs: [], forms: [], region: null, age: null },
   consent: { summary: false, ai: false, contact: false, callback: false },
   selectedServiceId: null,
+  contacts: [], // added by her; memory only, gone on exit, lock or timeout
 };
 
 const freshSession = () => ({ ...initialSession, language: loadLanguage() ?? initialSession.language });

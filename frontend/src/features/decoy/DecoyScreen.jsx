@@ -1,34 +1,78 @@
-// An ordinary weather page. Keep every visible word, label and class neutral.
-// Strings live in data/weather.json so this screen stays self-contained.
-import { Cloud, CloudRain, CloudSun, Sun } from "@phosphor-icons/react";
+// An ordinary recipe page. Keep every visible word, label and class neutral.
+// Recipes and strings live in data/recipes.json so this screen stays self-contained.
+// Nothing chosen here is stored: the saved collection lasts only while the page is open.
+import { BookmarkSimple, MagnifyingGlass, X } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { useSession } from "../../app/session.jsx";
-import weather from "../../data/weather.json";
-import "./decoy.css";
+import data from "../../data/recipes.json";
 import { isLocked } from "../../lib/pin.js";
-import PinGate from "./PinGate.jsx";
 import { loadLanguage } from "../../lib/prefs.js";
+import PinGate from "./PinGate.jsx";
+import "./decoy.css";
 
-const ICONS = { sun: Sun, partly: CloudSun, cloud: Cloud, rain: CloudRain };
 const HOLD_MS = 3000;
+const text = data.text.en;
+const CATEGORIES = [...new Set(data.recipes.map((r) => r.category))];
 
-function Sky({ kind, label, size = 32 }) {
-  const Icon = ICONS[kind];
-  return <Icon size={size} role="img" aria-label={label} />;
+// A missing photo leaves a plain tinted box, never a broken-image icon.
+function Photo({ file, alt, className }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <div className={`${className} rx-noimg`} role="img" aria-label={alt} />;
+  return <img className={className} src={`/recipes/${file}`} alt={alt} loading="lazy" onError={() => setFailed(true)} />;
+}
+
+function RecipeDialog({ recipe, saved, onToggle, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+  return (
+    <div className="rx-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="rx-dialog" role="dialog" aria-modal="true" aria-labelledby="rx-title">
+        <div className="rx-dialog-head">
+          <div>
+            <p className="rx-meta">{recipe.time} • {recipe.tag}</p>
+            <h2 id="rx-title">{recipe.name}</h2>
+          </div>
+          <button type="button" className="rx-round" autoFocus aria-label={text.close} onClick={onClose}>
+            <X size={20} aria-hidden="true" />
+          </button>
+        </div>
+        <Photo key={recipe.name} file={recipe.photo} alt={recipe.name} className="rx-dialog-photo" />
+        <p>{recipe.desc}</p>
+        <div className="rx-columns">
+          <section className="rx-box">
+            <h3>{text.ingredients}</h3>
+            <ul>{recipe.ingredients.map((i) => <li key={i}>{i}</li>)}</ul>
+          </section>
+          <section className="rx-box">
+            <h3>{text.steps}</h3>
+            <ol>{recipe.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+          </section>
+        </div>
+        <button type="button" className="rx-pill" aria-pressed={saved} onClick={onToggle}>
+          <BookmarkSimple size={20} weight={saved ? "fill" : "regular"} aria-hidden="true" />
+          {saved ? text.unsave : text.save}
+        </button>
+      </div>
+    </div>
+  );
 }
 
 export default function DecoyScreen() {
   const { session, go } = useSession();
-  const [tab, setTab] = useState("today");
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState(null);
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [saved, setSaved] = useState(() => new Set());
+  const [open, setOpen] = useState(null);
   const [pad, setPad] = useState(false);
   const timer = useRef(null);
-  const text = weather.text[session.language] ?? weather.text.en;
-  const locale = weather.text[session.language] ? session.language : "en";
-  const now = weather.current;
 
   const release = () => clearTimeout(timer.current);
   // Holding the logo for 3 seconds opens the code pad. Nothing shows while holding.
-  // During a lockout the hold does nothing at all, so only the weather page is ever visible.
+  // During a lockout the hold does nothing at all, so only the recipe page is ever visible.
   const hold = () => {
     release();
     timer.current = setTimeout(() => {
@@ -37,108 +81,93 @@ export default function DecoyScreen() {
   };
   useEffect(() => release, []);
 
-  const day = (offset) => {
-    const date = new Date();
-    date.setDate(date.getDate() + offset);
-    return date.toLocaleDateString(locale, {
-      weekday: "long",
-      day: "numeric",
-      month: "short",
+  const toggle = (name) =>
+    setSaved((old) => {
+      const next = new Set(old);
+      if (!next.delete(name)) next.add(name);
+      return next;
     });
-  };
+
+  const needle = query.trim().toLowerCase();
+  const list = data.recipes.filter(
+    (r) =>
+      (!category || r.category === category) &&
+      (!savedOnly || saved.has(r.name)) &&
+      (!needle || [r.name, r.desc, ...r.ingredients].join(" ").toLowerCase().includes(needle)),
+  );
 
   return (
-    <main className="wx stack">
-      <header className="wx-head">
-        <div
-          className="wx-brand"
-          onPointerDown={hold}
-          onPointerUp={release}
-          onPointerLeave={release}
-          onPointerCancel={release}
-          onContextMenu={(e) => e.preventDefault()}
-        >
-          <img
-            src="/icon-192.png"
-            alt=""
-            width="40"
-            height="40"
-            draggable="false"
-          />
-          <span>{text.brand}</span>
-        </div>
-        <nav className="row">
-          {["today", "week"].map((key) => (
-            <button
-              key={key}
-              type="button"
-              aria-pressed={tab === key}
-              onClick={() => setTab(key)}
-            >
-              {text[key]}
+    <div className="rx" lang="en">
+      <header className="rx-head">
+        <div className="rx-inner rx-bar">
+          <div
+            className="rx-brand"
+            onPointerDown={hold}
+            onPointerUp={release}
+            onPointerLeave={release}
+            onPointerCancel={release}
+            onContextMenu={(e) => e.preventDefault()}
+          >
+            <img src="/icon-192.png" alt="" width="44" height="44" draggable="false" />
+            <span>{text.brand}</span>
+          </div>
+          <nav className="rx-nav">
+            <button type="button" aria-pressed={!savedOnly} onClick={() => setSavedOnly(false)}>{text.explore}</button>
+            <button type="button" aria-pressed={savedOnly} onClick={() => { setSavedOnly(true); setCategory(null); }}>
+              <BookmarkSimple size={20} aria-hidden="true" /> {text.saved} <span className="rx-count">{saved.size}</span>
             </button>
-          ))}
-        </nav>
+          </nav>
+        </div>
       </header>
 
-      <div>
-        <h1>{text.city}</h1>
-        <p className="small muted">
-          {day(0)} · {text.label}
-        </p>
-      </div>
+      <main className="rx-inner rx-main">
+        <div className="rx-intro">
+          <div>
+            <h1>{savedOnly ? text.saved : text.title}</h1>
+            <p className="muted">{text.intro}</p>
+          </div>
+          <label className="rx-search">
+            <span className="visually-hidden">{text.searchLabel}</span>
+            <MagnifyingGlass size={20} aria-hidden="true" />
+            <input type="search" autoComplete="off" value={query} placeholder={text.search} onChange={(e) => setQuery(e.target.value)} />
+          </label>
+        </div>
 
-      {tab === "today" ? (
-        <>
-          <section className="card wx-now">
-            <Sky kind={now.sky} label={text[now.sky]} size={72} />
-            <strong className="wx-temp">{now.temp}°C</strong>
-            <div>
-              <p>{text.condition}</p>
-              <p className="muted">
-                {text.feels} {now.feels}°
-              </p>
-            </div>
-          </section>
-          <section className="card stack">
-            <h2>{text.hourly}</h2>
-            <ol className="wx-hours">
-              {weather.hourly.map((h) => (
-                <li key={h.time}>
-                  <span>{h.time === "now" ? text.now : h.time}</span>
-                  <Sky kind={h.sky} label={text[h.sky]} />
-                  <strong>{h.temp}°</strong>
-                </li>
-              ))}
-            </ol>
-          </section>
-          <section className="wx-facts">
-            {["humidity", "wind", "sunrise", "sunset"].map((key) => (
-              <div key={key} className="card">
-                <p className="small muted">{text[key]}</p>
-                <strong>
-                  {now[key]}
-                  {key === "humidity" ? "%" : ""}
-                </strong>
-              </div>
+        <div className="rx-chips" role="group" aria-label={text.categories}>
+          {[null, ...CATEGORIES].map((c) => (
+            <button key={c ?? "all"} type="button" aria-pressed={category === c} onClick={() => setCategory(c)}>{c ?? text.all}</button>
+          ))}
+        </div>
+
+        {!savedOnly && !category && !needle && <Photo file={data.hero} alt="" className="rx-hero" />}
+
+        {list.length === 0 ? (
+          <p className="rx-box">{text.empty}</p>
+        ) : (
+          <section className="rx-grid">
+            {list.map((r) => (
+              <article key={r.name} className="rx-card">
+                <Photo file={r.photo} alt={r.name} className="rx-photo" />
+                <div className="rx-body">
+                  <p className="rx-meta">{r.time} • {r.tag}</p>
+                  <h2>{r.name}</h2>
+                  <p className="muted">{r.desc}</p>
+                  <button type="button" className="rx-pill" onClick={() => setOpen(r)}>{text.view}</button>
+                </div>
+              </article>
             ))}
           </section>
-        </>
-      ) : (
-        <ol className="wx-week card">
-          {weather.week.map((d, i) => (
-            <li key={i}>
-              <span>{day(i)}</span>
-              <span className="row">
-                <Sky kind={d.sky} label={text[d.sky]} /> {text[d.sky]}
-              </span>
-              <span>
-                {text.high} <strong>{d.high}°</strong> · {text.low} {d.low}°
-              </span>
-            </li>
-          ))}
-        </ol>
-      )}
+        )}
+      </main>
+
+      <footer className="rx-foot">
+        <div className="rx-inner">
+          <h2>{text.kitchen}</h2>
+          <p className="small muted">{text.about}</p>
+        </div>
+      </footer>
+
+      {open && <RecipeDialog recipe={open} saved={saved.has(open.name)} onToggle={() => toggle(open.name)} onClose={() => setOpen(null)} />}
 
       {pad && (
         <PinGate
@@ -147,6 +176,6 @@ export default function DecoyScreen() {
           onUnlock={() => go(loadLanguage() ? "home" : "language")}
         />
       )}
-    </main>
+    </div>
   );
 }

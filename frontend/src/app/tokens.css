@@ -1,13 +1,21 @@
-/* Design tokens from the Stitch desktop design system. Use these, never raw hex. */
+/* Tokens from the Tilla Botanical Cookbook design system (docs/design/tilla/). Use these, never raw hex. */
 :root {
-  --bg: #FAF7F2; --surface: #FFFFFF; --surface-pressed: #F2EDE4;
-  --text: #1C2321; --text-muted: #4A5551;
-  --primary: #17565C; --primary-pressed: #114146; --on-primary: #FFFFFF;
-  --emergency: #A8261D; --emergency-pressed: #871E17; --on-emergency: #FFFFFF;
-  --warning: #FCEFD2; --on-warning: #6B4300;
-  --verified: #E3F0E7; --on-verified: #1D5C3A;
-  --info: #EAF1F6; --on-info: #1C2321;
-  --outline: #5F6965; --divider: #E4DED3;
-  --radius-sm: 6px; --radius: 10px; --radius-lg: 14px;
-  --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px; --space-5: 48px;
+  --bg: #FAF3E7; --surface: #FDFBF6; --surface-secondary: #F1E6D2; --surface-pressed: #F1E6D2;
+  --text: #35362C; --text-muted: #5C6055;
+  --primary: #344B2C; --primary-pressed: #102002; --on-primary: #FFFFFF; --primary-soft: #E2F8C6;
+  --sage: #82966B; --pale: #DCE4C8; --on-pale: #102002;
+  --emergency: #BA1A1A; --on-emergency: #FFFFFF;
+  --emergency-container: #FFDAD6; --on-emergency-container: #410002;
+  --warning: #F1E6D2; --on-warning: #35362C;
+  --verified: #DCE4C8; --on-verified: #102002;
+  --info: #DCE4C8; --on-info: #102002;
+  /* --outline is for controls (needs 3:1 contrast). --outline-warm is for containers only. */
+  --outline: #5C6055; --divider: #D8CEBC; --outline-warm: #D8CEBC;
+  --radius-sm: 8px; --radius: 12px; --radius-md: 16px; --radius-lg: 20px; --radius-xl: 28px; --radius-full: 9999px;
+  --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px; --space-5: 56px;
+  --shadow: 0 8px 24px -6px rgba(53, 54, 44, 0.08);
+  --motion-state: 180ms ease-out;
+  --font-display: 'Playfair', 'Noto Sans Ethiopic', serif;
+  --font-body: 'Poppins', 'Noto Sans Ethiopic', sans-serif;
+  --font-mono: 'Spline Sans Mono', 'Noto Sans Ethiopic', monospace;
 }

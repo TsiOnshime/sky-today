@@ -1,6 +1,7 @@
 // Owner: Venusia. Text lives in locale files, sources and reviewers in data/rights.json.
 import { useState } from 'react';
 import { useSession } from '../../app/session.jsx';
+import ScreenTools from '../../components/ScreenTools.jsx';
 import { Badge, Banner, Button, CallButton } from '../../components/ui.jsx';
 import directory from '../../data/directory.json';
 import cards from '../../data/rights.json';
@@ -17,10 +18,13 @@ export default function RightsScreen() {
   const card = list.find((c) => c.id === openId) ?? list[0];
 
   return (
-    <main className="stack">
-      <h1>{tr('rights.title')}</h1>
+    <main className="sk rights">
+      <div className="screen-head">
+        <h1>{tr('rights.title')}</h1>
+        <ScreenTools />
+      </div>
       <div className="two-col">
-        <nav className="stack" aria-label={tr('rights.title')}>
+        <nav className="stack rights-nav" aria-label={tr('rights.title')}>
           {list.map((c) => (
             <Button key={c.id} aria-pressed={c.id === card.id} onClick={() => setOpenId(c.id)}>
               {tr(`rights.${c.id}.title`)}
@@ -48,7 +52,7 @@ export default function RightsScreen() {
       </div>
       <div className="row">
         <Button onClick={() => go('directory')}>{tr('rights.services')}</Button>
-        {session.consent.contact && <Button onClick={() => go('contact')}>{tr('rights.contact')}</Button>}
+        <Button onClick={() => go('contact')}>{tr('rights.contact')}</Button>
         <Button variant="primary" onClick={() => go('closing')}>{tr('rights.finish')}</Button>
       </div>
     </main>

@@ -9,7 +9,7 @@ export default function DangerScreen({ onContinue }) {
   const { session, go } = useSession();
   const tr = (key) => t(session.language, key);
   return (
-    <main className="stack narrow">
+    <main className="stack narrow centered">
       <h1>{tr('danger.call')}</h1>
       <Banner tone="warning">{tr('danger.history')}</Banner>
       {lines.map((line) => (
