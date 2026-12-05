@@ -1,0 +1,4 @@
+[
+  { "id": "contact-01", "name": "Test Contact 01 (SYNTHETIC)", "phone": "0900000000", "synthetic": true },
+  { "id": "contact-02", "name": "Test Contact 02 (SYNTHETIC)", "phone": "0900000000", "synthetic": true }
+]

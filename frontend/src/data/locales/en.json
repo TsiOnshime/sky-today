@@ -217,5 +217,17 @@
   "summary.time.evening": "Evening",
   "summary.way.call": "Phone call",
   "summary.way.text": "Text message",
-  "summary.way.inperson": "In person at the centre"
+  "summary.way.inperson": "In person at the centre",
+  "contact.title": "Message a trusted person",
+  "contact.demo": "DEMO. Nothing is sent from this app.",
+  "contact.who": "Choose a sample contact",
+  "contact.choose": "Choose a plain message",
+  "contact.message.callme": "Please call me when you can.",
+  "contact.message.comeby": "Can you come by today?",
+  "contact.message.talk": "I would like to talk. Are you free this evening?",
+  "contact.preview": "Message preview",
+  "contact.to": "To",
+  "contact.send": "Simulate send",
+  "contact.simulated": "DEMO only: no message was sent and nothing was saved.",
+  "contact.ussd": "USSD demonstration"
 }
