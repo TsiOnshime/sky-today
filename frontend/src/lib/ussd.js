@@ -64,7 +64,7 @@ export function render(state, data, tr) {
   } else if (state.step === 'result') {
     const found = findServices(state, data);
     const s = found[state.index];
-    const away = s.region === state.region ? '' : `${s.region}\n`;
+    const away = s.region.toLowerCase().replace(/[\s-]+/g, '_') === state.region ? '' : `${s.region}\n`;
     const hours = s.hours.open ? `${s.hours.open}-${s.hours.close}` : t('unknown');
     const next = found.length > 1 ? `1 ${t('next')}\n` : '';
     body = `${s.name}\n${away}${s.phone}\n${hours} ${t(s.cost)}\n${next}${footer}`;
