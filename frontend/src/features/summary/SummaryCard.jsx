@@ -1,7 +1,6 @@
 // Large-type card, QR code and call buttons. Nothing is sent.
 import { ArrowLeft, Buildings, ShieldCheck } from '@phosphor-icons/react';
 import { useSession } from '../../app/session.jsx';
-import ScreenTools from '../../components/ScreenTools.jsx';
 import { Banner, Button } from '../../components/ui.jsx';
 import directory from '../../data/directory.json';
 import { t } from '../../lib/i18n.js';
@@ -26,7 +25,6 @@ export default function SummaryCard({ rows, onEdit }) {
           <h1>{title}</h1>
           <div className="banner banner-info"><ShieldCheck size={20} aria-hidden="true" /> <strong className="small">{tr('summary.notSent')}</strong></div>
         </div>
-        <ScreenTools audio="summary.qr.body" talk={false} />
       </div>
       <div className="card-layout">
         <article className="card stack summary-card">

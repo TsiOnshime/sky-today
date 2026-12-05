@@ -11,5 +11,31 @@
     "pinDigits": "numbers entered",
     "pinMismatch": "The codes do not match. Try again.",
     "pinFail": "The code could not be saved on this device."
+  },
+  "am": {
+    "pinSet": "ኮድ ፍጠሪ",
+    "pinConfirm": "ኮዱን አረጋግጪ",
+    "pinEnter": "ኮድ አስገቢ",
+    "pinHint": "ለመቀጠል ከ4 እስከ 6 ቁጥሮች ጻፊ።",
+    "pinClear": "አጽጂ",
+    "pinBack": "ተመለሺ",
+    "pinCancel": "ተዪው",
+    "pinContinue": "ቀጥዪ",
+    "pinDigits": "ቁጥሮች ገብተዋል",
+    "pinMismatch": "ኮዶቹ አይመሳሰሉም። እንደገና ሞክሪ።",
+    "pinFail": "ኮዱን በዚህ መሣሪያ ማስቀመጥ አልተቻለም።"
+  },
+  "om": {
+    "pinSet": "Koodii uumi",
+    "pinConfirm": "Koodii mirkaneessi",
+    "pinEnter": "Koodii galchi",
+    "pinHint": "Itti fufuuf lakkoofsa 4 hanga 6 barreessi.",
+    "pinClear": "Qulqulleessi",
+    "pinBack": "Duubatti",
+    "pinCancel": "Dhiisi",
+    "pinContinue": "Itti fufi",
+    "pinDigits": "lakkoofsa galan",
+    "pinMismatch": "Koodiiwwan wal hin siman. Irra deebi'ii yaali.",
+    "pinFail": "Koodiin meeshaa kana irratti kuufamuu hin dandeenye."
   }
 }

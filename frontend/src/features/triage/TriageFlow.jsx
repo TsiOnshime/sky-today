@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { tx as t } from './tx';
+import { useTx } from './tx';
 import regionData from '../../data/regions.json';
 import { NEEDS, HAPPENED, AGES, STEPS, EMPTY_TRIAGE } from './Options';
 import Question from './Question';
@@ -16,12 +16,13 @@ const regionList = rawRegions.map((r) =>
     : { ...r, id: r.id ?? r.code ?? r.value, name: r.name ?? r.label ?? r.en ?? r.id }
 );
 // Answers live in React state only. No localStorage, sessionStorage, IndexedDB, cookies or URL.
-const label = (key, fallback) => {
-  const v = t(key);
-  return v && v !== key ? v : fallback;
-};
 
 export default function TriageFlow({ initial = EMPTY_TRIAGE, onChange, onDone, onExit, onOpenAI, onOpenCentres }) {
+  const t = useTx();
+  const label = (key, fallback) => {
+    const v = t(key);
+    return v && v !== key ? v : fallback;
+  };
   const [triage, setTriage] = useState({ ...EMPTY_TRIAGE, ...initial });
   const [view, setView] = useState('safe');
   const [talkFrom, setTalkFrom] = useState('safe');
@@ -59,7 +60,7 @@ export default function TriageFlow({ initial = EMPTY_TRIAGE, onChange, onDone, o
       setView(safe === 'no' ? 'danger' : 'needs'); // one tap, no Continue
     };
     return (
-      <Question {...common} titleKey="triage.q1.title" showContinue={false} onSkip={() => choose(null)}>
+      <Question {...common} titleKey="triage.q1.title" hintKey="triage.q1.hint" showContinue={false} onSkip={() => choose(null)}>
         <div className="tri__choices tri__choices--row" role="group" aria-label={t('triage.q1.title')}>
           <button type="button" className="btn btn--outline" onClick={() => choose('yes')}>{t('common.yes')}</button>
           <button type="button" className="btn btn--outline" onClick={() => choose('no')}>{t('common.no')}</button>

@@ -1,12 +1,12 @@
-import * as i18n from '../../lib/i18n';
+import { useSession } from '../../app/session.jsx';
+import { t } from '../../lib/i18n.js';
 import en from './triage.en.json';
 
-
-const lookup = i18n.t ?? i18n.default?.t ?? i18n.default ?? (() => undefined);
-
-// Uses your locale file if the key exists, otherwise English from triage.en.json.
-export function tx(key) {
-  let v;
-  try { v = typeof lookup === 'function' ? lookup(key) : undefined; } catch { v = undefined; }
-  return typeof v === 'string' && v && v !== key ? v : (en[key] ?? key);
+// The chosen language first; t() falls back to Amharic, then English.
+export function useTx() {
+  const { session } = useSession();
+  return (key) => {
+    const value = t(session.language, key);
+    return value !== key ? value : (en[key] ?? key);
+  };
 }

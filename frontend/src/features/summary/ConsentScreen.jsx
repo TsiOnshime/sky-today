@@ -18,7 +18,7 @@ export default function ConsentScreen({ onContinue, onPrivacy }) {
     <main className="sk page">
       <div className="screen-head">
         <span className="small muted">SYNTHETIC</span>
-        <ScreenTools audio="consent.all" />
+        <ScreenTools />
       </div>
       <h1>{tr("consent.title")}</h1>
       {/* The refusal note is always shown (spec Appendix B). */}
