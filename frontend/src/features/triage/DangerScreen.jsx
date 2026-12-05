@@ -1,39 +1,30 @@
-import { useEffect, useRef } from 'react';
-import { tx as t } from './tx';
 import { useSession } from '../../app/session.jsx';
-import AudioButton from '../../components/AudioButton';
-import { CallButton, CallWarning } from './CallLink';
+import AudioButton from '../../components/AudioButton.jsx';
+import { Badge, Banner, Button, CallButton } from '../../components/ui.jsx';
+import directory from '../../data/directory.json';
+import { t } from '../../lib/i18n.js';
 
-export default function DangerScreen({ onContinue, onTalk, onBack }) {
-  const { update } = useSession();
-  const goTriage = () => update({ screen: 'triage' });
-  const doContinue = onContinue ?? goTriage;
-  const doBack = onBack ?? goTriage;
-  const head = useRef(null);
-  useEffect(() => { head.current?.focus(); }, []);
+const lines = ['line-991', 'line-7711'].map((id) => directory.find((s) => s.id === id));
 
+export default function DangerScreen() {
+  const { session, go } = useSession();
+  const tr = (key) => t(session.language, key);
   return (
-    <section className="tri tri--danger" aria-labelledby="tri-danger">
-      <div className="tri__top">
-        <p className="tri__progress">{t('danger.eyebrow')}</p>
-        <AudioButton audioKey="danger.title" />
+    <main className="stack narrow">
+      <h1>{tr('danger.call')}</h1>
+      <AudioButton k="danger.call" />
+      <Banner tone="warning">{tr('danger.history')}</Banner>
+      {lines.map((line) => (
+        <div key={line.id} className="stack">
+          {!line.verified_date && <div><Badge tone="warning">{tr('dir.notConfirmed')}</Badge></div>}
+          <CallButton phone={line.phone} label={tr('dir.call')} emergency />
+        </div>
+      ))}
+      <p>{tr('danger.continue')}</p>
+      <div className="row">
+        <Button onClick={() => go('triage')}>{tr('ussd.continue')}</Button>
+        <Button variant="primary" onClick={() => go('directory')}>{tr('help.talk')}</Button>
       </div>
-      <h1 id="tri-danger" className="tri__title" tabIndex={-1} ref={head}>{t('danger.title')}</h1>
-      <p className="tri__hint">{t('danger.body')}</p>
-
-      <div className="tri__calls">
-        <CallButton emergency number="991" labelKey="danger.callPolice" noteKey="danger.policeNote" />
-        <CallButton emergency number="7711" labelKey="danger.callHelpline" noteKey="danger.helplineNote" />
-      </div>
-      <CallWarning />
-
-      <div className="tri__actions">
-        <button type="button" className="btn btn--primary" onClick={doContinue}>{t('danger.continue')}</button>
-        {onTalk && (
-          <button type="button" className="btn btn--outline" onClick={onTalk}>{t('triage.talkToPerson')}</button>
-        )}
-        <button type="button" className="btn btn--text" onClick={doBack}>{t('common.back')}</button>
-      </div>
-    </section>
+    </main>
   );
 }

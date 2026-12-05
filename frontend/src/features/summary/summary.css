@@ -1,0 +1,44 @@
+.two-col.two-col-main { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+@media (max-width: 800px) { .two-col.two-col-main { grid-template-columns: minmax(0, 1fr); } }
+.preview { padding: var(--space-3); border-color: var(--outline); }
+@media (min-width: 801px) { .preview { position: sticky; top: 96px; max-height: calc(100vh - 112px); overflow-y: auto; } }
+
+.choices { border: 0; margin: 0; padding: 0; min-width: 0; }
+.choices legend { font-size: 22px; line-height: 30px; font-weight: 600; padding: 0 0 var(--space-1); }
+.choice-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+@media (min-width: 560px) { .choice-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .choice-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.choice { position: relative; display: flex; align-items: center; gap: var(--space-1); min-height: 48px; font-size: 14px; line-height: 20px; font-weight: 600; padding: 10px var(--space-2); border: 1px solid var(--outline); border-radius: var(--radius); background: var(--surface); cursor: pointer; }
+.choice.checked { border: 2px solid var(--primary); background: var(--info); }
+.choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choice:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
+.choice svg { color: var(--primary); }
+
+.summary-card { padding: var(--space-3); border-color: var(--outline); }
+.qr { width: 100%; max-width: 320px; height: auto; align-self: center; }
+
+
+/* Summary card page: summary on the left, call tiles and QR on the right. */
+.card-layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; grid-template-areas: 'summary calls' 'summary qr'; gap: var(--space-2) var(--space-3); align-items: start; }
+.card-layout > .summary-card { grid-area: summary; }
+.card-layout > .qr-panel { grid-area: qr; }
+.call-panel { grid-area: calls; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border-color: var(--outline); }
+.call-buttons { display: flex; flex-direction: column; gap: var(--space-2); }
+.call-tile { display: flex; flex-direction: column; gap: 4px; padding: var(--space-2); border: 1px solid var(--outline); border-radius: var(--radius); background: var(--info); color: var(--on-info); text-decoration: none; }
+.call-tile.emergency { background: var(--emergency); border-color: var(--emergency); color: var(--on-emergency); }
+.call-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-1); font-size: 14px; line-height: 20px; font-weight: 600; }
+.call-number { font-size: 32px; line-height: 40px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.call-flag { font-size: 12px; line-height: 16px; font-weight: 600; }
+.call-detail { font-size: 14px; line-height: 20px; }
+main.sk .call-panel .banner, main.sk .preview .banner { font-size: 14px; line-height: 20px; }
+@media (max-width: 800px) {
+  .card-layout { display: contents; }
+  /* Pinned to the bottom so both numbers show without scrolling (FR-SUM-06). */
+  .call-panel { order: 10; position: sticky; bottom: 0; gap: var(--space-1); padding: var(--space-1); }
+  .call-panel h2, .call-detail { display: none; }
+  main.sk .call-panel .banner { padding: 4px var(--space-1); font-size: 12px; line-height: 16px; }
+  .call-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-1); }
+  .call-tile { padding: var(--space-1); gap: 0; }
+  .call-top { font-size: 12px; line-height: 16px; }
+  .call-number { font-size: 20px; line-height: 26px; }
+}
