@@ -4,3 +4,7 @@ main.sk .home-grid .home-tile:first-child { background: var(--info); border-colo
 .home-tile svg { color: var(--primary); }
 .home-name { font-size: 22px; line-height: 30px; font-weight: 600; }
 .home-sub { font-size: 16px; line-height: 24px; font-weight: 400; color: var(--text-muted); }
+
+main.sk .home-trip-on { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: var(--space-1); padding: var(--space-2); text-align: left; background: var(--warning); border: 2px solid var(--on-warning); border-radius: var(--radius-lg); color: var(--on-warning); font-size: 18px; line-height: 26px; }
+main.sk .home-trip-on span { flex: 1; min-width: 180px; }
+main.sk .home-trip-on strong { text-decoration: underline; }

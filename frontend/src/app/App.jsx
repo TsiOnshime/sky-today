@@ -11,6 +11,7 @@ import DirectoryScreen from '../features/directory/DirectoryScreen.jsx';
 import SummaryScreen from '../features/summary/SummaryScreen.jsx';
 import RightsScreen from '../features/rights/RightsScreen.jsx';
 import TrustedContactScreen from '../features/trusted-contact/TrustedContactScreen.jsx';
+import SafeArrivalScreen from '../features/safe-arrival/SafeArrivalScreen.jsx';
 import UssdScreen from '../features/ussd/UssdScreen.jsx';
 import ClosingScreen from '../features/closing/ClosingScreen.jsx';
 
@@ -25,6 +26,7 @@ const SCREENS = {
   summary: SummaryScreen,
   rights: RightsScreen,
   contact: TrustedContactScreen,
+  trip: SafeArrivalScreen,
   ussd: UssdScreen,
   closing: ClosingScreen,
 };

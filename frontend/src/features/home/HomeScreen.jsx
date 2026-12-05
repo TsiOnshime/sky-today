@@ -1,13 +1,15 @@
 // Landing page after the PIN: every part of the app is one tap away.
-import { Buildings, ChatCircleText, ListChecks, Note, Scales } from '@phosphor-icons/react';
+import { Buildings, ChatCircleText, ListChecks, MapPinLine, Note, Scales } from '@phosphor-icons/react';
 import { useSession } from '../../app/session.jsx';
 import ScreenTools from '../../components/ScreenTools.jsx';
 import { t } from '../../lib/i18n.js';
+import { clock, readTrip, storageOrNull } from '../../lib/safeArrival.js';
 import './home.css';
 
 const TILES = [
   ['directory', 'directory', Buildings],
   ['questions', 'triage', ListChecks],
+  ['trip', 'trip', MapPinLine],
   ['ai', 'ai', ChatCircleText],
   ['summary', 'summary', Note],
   ['rights', 'rights', Scales],
@@ -16,12 +18,22 @@ const TILES = [
 export default function HomeScreen() {
   const { session, go } = useSession();
   const tr = (key) => t(session.language, key);
+  // A trip that is on stays on this phone, so she can be reminded here and open it in one tap.
+  const storage = storageOrNull();
+  const trip = storage ? readTrip(storage) : null;
   return (
     <main className="sk home">
       <div className="screen-head">
         <h1>{tr('home.title')}</h1>
         <ScreenTools />
       </div>
+      {trip && (
+        <button type="button" className="home-trip-on" onClick={() => go('trip')}>
+          <MapPinLine size={24} aria-hidden="true" />
+          <span>{tr('home.trip.on').replace('{time}', clock(trip.arrive, session.language))}</span>
+          <strong>{tr('home.trip.open')}</strong>
+        </button>
+      )}
       <div className="home-grid">
         {TILES.map(([key, screen, Icon]) => (
           <button key={key} type="button" className="home-tile" onClick={() => go(screen)}>
