@@ -36,7 +36,14 @@ button[aria-pressed='true'] { background: var(--info); border: 2px solid var(--p
 .check input { width: 24px; height: 24px; accent-color: var(--primary); }
 svg { flex-shrink: 0; }
 
-.safety-bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-2); background: var(--surface); border-bottom: 1px solid var(--divider); }
+.safety-bar { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--divider); }
+.safety-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-1) var(--space-2); max-width: 1120px; margin: 0 auto; padding: var(--space-1) var(--space-3); }
+.safety-line { display: flex; align-items: center; gap: var(--space-1); font-size: 14px; line-height: 20px; }
+.safety-line svg { color: var(--primary); }
+.safety-bar .language-switch, .safety-bar .quick-exit { font-size: 14px; }
+.safety-bar .quick-exit { gap: 6px; background: var(--text); border-color: var(--text); color: var(--surface); }
+.safety-bar .quick-exit:hover { background: var(--primary-pressed); }
+@media (max-width: 480px) { .safety-inner { padding: var(--space-1) var(--space-2); } }
 .language-switch { min-height: 48px; padding: 0 var(--space-1); font: inherit; border: 1px solid var(--outline); border-radius: var(--radius); background: var(--surface); color: var(--text); }
 
 
