@@ -1,5 +1,50 @@
 {
+  "version": 1,
   "alwaysShow": ["line-991", "line-7711"],
-  "needToType": { "medical": ["health"], "legal": ["legal"], "safe_place": ["protection"], "talk": ["psychosocial"], "not_sure": ["health", "psychosocial"] },
-  "formExtras": { "trafficking": ["line-8797"] }
+  "needToType": {
+    "medical": ["health"],
+    "legal": ["legal"],
+    "safe_place": ["protection"],
+    "talk": ["psychosocial"],
+    "not_sure": ["health", "psychosocial"]
+  },
+  "formExtras": { "trafficking": ["line-8797"] },
+  "minServices": 2,
+  "maxServices": 3,
+  "weights": { "need": 3, "situation": 1, "tag": 1, "general": 1, "childProtection": 10 },
+  "childProtectionTag": "child_protection",
+  "nationalRegionValues": ["national", "all"],
+  "generalPath": ["health", "psychosocial", "legal"],
+  "situationToTypes": {
+    "physical": ["health", "protection"],
+    "sexual": ["health", "legal", "psychosocial"],
+    "emotional": ["psychosocial"],
+    "economic": ["legal"],
+    "harmful_practices": ["protection", "legal"],
+    "trafficking": ["protection", "legal"],
+    "online": ["legal", "psychosocial"]
+  },
+  "situationToTags": {
+    "physical": ["one_stop_centre"],
+    "sexual": ["one_stop_centre"],
+    "harmful_practices": ["child_protection"],
+    "trafficking": ["shelter"]
+  },
+  "situationCards": { "online": "online_safety" },
+  "nearestRegion": {
+    "addis_ababa": ["oromia", "amhara", "central_ethiopia", "sidama"],
+    "oromia": ["addis_ababa", "amhara", "central_ethiopia", "sidama", "harari", "dire_dawa", "south_west_ethiopia"],
+    "amhara": ["addis_ababa", "oromia", "benishangul_gumuz", "tigray", "afar"],
+    "tigray": ["afar", "amhara"],
+    "sidama": ["oromia", "central_ethiopia", "south_ethiopia"],
+    "south_ethiopia": ["sidama", "central_ethiopia", "south_west_ethiopia", "oromia"],
+    "somali": ["dire_dawa", "harari", "oromia", "afar"],
+    "dire_dawa": ["harari", "oromia", "somali", "afar"],
+    "afar": ["amhara", "dire_dawa", "tigray", "oromia", "somali"],
+    "benishangul_gumuz": ["amhara", "oromia", "gambela"],
+    "gambela": ["south_west_ethiopia", "oromia", "benishangul_gumuz"],
+    "harari": ["dire_dawa", "oromia", "somali"],
+    "central_ethiopia": ["oromia", "sidama", "south_west_ethiopia", "addis_ababa", "south_ethiopia"],
+    "south_west_ethiopia": ["central_ethiopia", "south_ethiopia", "oromia", "gambela"]
+  }
 }
