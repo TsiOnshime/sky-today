@@ -5,7 +5,9 @@ export const LIMIT = 160;
 export const CODE = '*000#';
 export const LANGUAGES = ['am', 'om', 'ti'];
 export const NEEDS = ['medical', 'legal', 'safe_place', 'talk'];
-const PAGE = 6; // keys 1-6; 9 is emergency, 0 is more or exit
+// regions.json is {regions: [{id, name}]}; plain lists of names also work.
+const regionList = (data) => (data.regions.regions ?? data.regions).map((r) => (typeof r === 'string' ? { id: r, name: r } : r));
+const PAGE = 5; // keys 1-5; 9 is emergency, 0 is more or exit
 
 export const start = () => ({ step: 'language', language: 'am', need: null, region: null, page: 0, index: 0, invalid: false });
 
@@ -27,11 +29,11 @@ export function press(state, raw, data) {
   if (s.step === 'end') return input === CODE ? start() : s;
 
   if (s.step === 'region') {
-    const pages = Math.ceil(data.regions.length / PAGE);
+    const pages = Math.ceil(regionList(data).length / PAGE);
     if (input === '0' && pages > 1) return { ...s, page: (s.page + 1) % pages };
     if (n && n <= PAGE) {
-      const region = data.regions[s.page * PAGE + n - 1];
-      return region ? { ...s, region, step: 'result', index: 0 } : bad;
+      const region = regionList(data)[s.page * PAGE + n - 1];
+      return region ? { ...s, region: region.id, step: 'result', index: 0 } : bad;
     }
   }
   if (input === '0') return { ...start(), step: 'end', language: s.language };
@@ -55,9 +57,10 @@ export function render(state, data, tr) {
   else if (state.step === 'safe') body = `${t('safe')}\n1 ${t('yes')}\n2 ${t('no')}\n${footer}`;
   else if (state.step === 'need') body = `${t('need')}\n${NEEDS.map((k, i) => `${i + 1} ${t(k)}`).join('\n')}\n${footer}`;
   else if (state.step === 'region') {
-    const list = data.regions.slice(state.page * PAGE, (state.page + 1) * PAGE);
-    const more = data.regions.length > PAGE;
-    body = `${t('region')}\n${list.map((r, i) => `${i + 1} ${r}`).join('\n')}\n9 ${t('emergency')}\n0 ${t(more ? 'more' : 'exit')}`;
+    const all = regionList(data);
+    const list = all.slice(state.page * PAGE, (state.page + 1) * PAGE);
+    const more = all.length > PAGE;
+    body = `${t('region')}\n${list.map((r, i) => `${i + 1} ${r.name}`).join('\n')}\n9 ${t('emergency')}\n0 ${t(more ? 'more' : 'exit')}`;
   } else if (state.step === 'result') {
     const found = findServices(state, data);
     const s = found[state.index];

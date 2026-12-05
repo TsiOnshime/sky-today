@@ -24,6 +24,6 @@ accessibility, phone, verified_date (YYYY-MM-DD or null), verified_by, synthetic
 ## POST /api/assist/
 Request: `{ "text": "<max 500 chars, synthetic>" }`
 Response: `{ "danger": bool, "needs": [], "forms": [], "urgency": "low|medium|high", "fallback": bool }`
-`danger: true` -> go to the danger screen. `fallback: true` -> return to the menus.
+`danger: true` (keyword rules or the model flag) -> go to the danger screen; needs and forms are empty. `fallback: true` -> return to the menus.
 Errors, timeouts, 429 or offline are treated as fallback. The client runs its own
 keyword danger check too, so it still works offline.
