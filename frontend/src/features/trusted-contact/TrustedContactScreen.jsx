@@ -39,7 +39,7 @@ export default function TrustedContactScreen() {
           <h1>{tr('contact.title')}</h1>
           <p className="small muted">{tr('contact.demo')}</p>
         </div>
-        <ScreenTools audio="contact.demo" />
+        <ScreenTools />
       </div>
       <div className="two-col two-col-main">
         <div className="stack">

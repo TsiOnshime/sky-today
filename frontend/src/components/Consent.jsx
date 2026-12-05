@@ -2,7 +2,6 @@
 // Meron: wrap the AI guide like this ->  <ConsentGate choice="ai"> ...AI box... </ConsentGate>
 import { useSession } from "../app/session.jsx";
 import { t } from "../lib/i18n.js";
-import AudioButton from "./AudioButton.jsx";
 import { Banner, Toggle } from "./ui.jsx";
 
 // [granted, setGranted] for one choice: 'summary' | 'ai' | 'contact' | 'callback'.
@@ -45,9 +44,6 @@ export function ConsentGate({ choice, children }) {
     <div className="stack">
       <Banner tone="info">{t(session.language, "consent.gate")}</Banner>
       <ConsentToggle choice={choice} />
-      <div>
-        <AudioButton k={`consent.${choice}`} />
-      </div>
     </div>
   );
 }

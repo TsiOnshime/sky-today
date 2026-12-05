@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
-import { tx as t } from './tx';
-import AudioButton from '../../components/AudioButton';
+import { useTx } from './tx';
 
 export default function Question({
   step, total, titleKey, hintKey, children,
   onBack, onSkip, onTalk, onContinue, continueKey = 'common.continue', showContinue = true,
   secondary,
 }) {
+  const t = useTx();
   const head = useRef(null);
   useEffect(() => { head.current?.focus(); }, [titleKey]);
 
@@ -14,7 +14,6 @@ export default function Question({
     <section className="tri" aria-labelledby="tri-title">
       <div className="tri__top">
         <p className="tri__progress">{t('triage.progress').replace('{n}', step).replace('{total}', total)}</p>
-        <AudioButton audioKey={titleKey} />
       </div>
       {step === 1 && <p className="tri__intro">{t('triage.opening')}</p>}
       <h1 id="tri-title" className="tri__title" tabIndex={-1} ref={head}>{t(titleKey)}</h1>

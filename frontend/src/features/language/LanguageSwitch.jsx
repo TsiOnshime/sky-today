@@ -4,10 +4,10 @@ import { languageReady, t } from '../../lib/i18n.js';
 import { LANGUAGES } from '../../lib/languages.js';
 
 export default function LanguageSwitch() {
-  const { session, update } = useSession();
+  const { session, setLanguage } = useSession();
   return (
     <select className="language-switch" aria-label={t(session.language, 'language.title')}
-      value={session.language} onChange={(e) => update({ language: e.target.value })}>
+      value={session.language} onChange={(e) => setLanguage(e.target.value)}>
       {LANGUAGES.map(({ code, name }) => (
         <option key={code} value={code} disabled={!languageReady(code)}>{name}</option>
       ))}

@@ -12,7 +12,7 @@ export default function ScreenshotWarning({ onBack, onShow }) {
     <main className="sk page">
       <div className="screen-head">
         <span className="small muted">{tr('summary.warning.before')}</span>
-        <ScreenTools audio="summary.warning.body" />
+        <ScreenTools />
       </div>
       <section className="warning-box">
         <Warning size={28} aria-hidden="true" />

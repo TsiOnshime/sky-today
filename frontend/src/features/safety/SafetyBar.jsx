@@ -1,8 +1,6 @@
-// Owner: Beamlak. Basic version; see the safety-bar issue.
-import { EyeSlash, ShieldCheck } from '@phosphor-icons/react';
 // Owner: Beamlak. Shown on every real screen. Leaving unmounts that screen, which drops its
 // local state (typed text, summary, QR) and stops audio and requests.
-import { Lock, SignOut, Trash } from '@phosphor-icons/react';
+import { EyeSlash, House, Lock, ShieldCheck, Trash } from '@phosphor-icons/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useSession } from '../../app/session.jsx';
@@ -16,7 +14,7 @@ const HOLD_MS = 3000;
 const EDGE_PX = 24;
 
 export default function SafetyBar() {
-  const { session, reset } = useSession();
+  const { session, update, go, reset } = useSession();
   const [asking, setAsking] = useState(false);
   const hold = useRef(null);
   const tr = (key) => t(session.language, key);
@@ -24,11 +22,13 @@ export default function SafetyBar() {
   const leave = useCallback(() => {
     window.history.replaceState(null, '', '/');
     flushSync(reset); // the decoy is on screen before anything else happens
+    window.scrollTo(0, 0);
   }, [reset]);
 
   const erase = useCallback(() => {
     leave();
     wipeEverything();
+    update({ language: 'am' });
   }, [leave]);
 
   // reset is recreated on every render, so listeners read the latest one through a ref.
@@ -81,25 +81,17 @@ export default function SafetyBar() {
   return (
     <header className="safety-bar">
       <div className="safety-inner">
-        <span className="safety-line"><ShieldCheck size={24} aria-hidden="true" /> {t(session.language, 'safety.line')}</span>
+        <span className="safety-line"><ShieldCheck size={24} aria-hidden="true" /> {tr('safety.line')}</span>
         <div className="row">
+          <button type="button" onClick={() => go('home')}><House size={20} aria-hidden="true" /> {tr('safety.home')}</button>
+          <button type="button" onClick={leave}><Lock size={20} aria-hidden="true" /> {tr('safety.lock')}</button>
+          <button type="button" onClick={() => setAsking(true)}><Trash size={20} aria-hidden="true" /> {tr('safety.delete')}</button>
           <LanguageSwitch />
-          <button className="quick-exit" onClick={reset}>
-            <EyeSlash size={24} aria-hidden="true" /> {t(session.language, 'safety.exit')}
+          <button type="button" className="quick-exit" onClick={leave} onPointerDown={press} onPointerUp={release}
+            onPointerLeave={release} onPointerCancel={release} onContextMenu={(e) => e.preventDefault()}>
+            <EyeSlash size={20} aria-hidden="true" /> {tr('safety.exit')}
           </button>
         </div>
-      </div>
-      <div className="safety-top">
-        <span className="small">{tr('safety.line')}</span>
-        <button type="button" className="safety-exit" onClick={leave} onPointerDown={press} onPointerUp={release}
-          onPointerLeave={release} onPointerCancel={release} onContextMenu={(e) => e.preventDefault()}>
-          <SignOut size={24} aria-hidden="true" /> {tr('safety.exit')}
-        </button>
-      </div>
-      <div className="row">
-        <button type="button" onClick={leave}><Lock size={24} aria-hidden="true" /> {tr('safety.lock')}</button>
-        <button type="button" onClick={() => setAsking(true)}><Trash size={24} aria-hidden="true" /> {tr('safety.delete')}</button>
-        <LanguageSwitch />
       </div>
       {asking && (
         <div className="safety-confirm" role="alertdialog" aria-label={tr('safety.delete')}>

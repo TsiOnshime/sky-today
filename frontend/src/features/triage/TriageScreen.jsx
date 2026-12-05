@@ -8,7 +8,7 @@ export default function TriageScreen() {
       initial={session.triage}
       onChange={(triage) => update({ triage })}
       onDone={(triage) => update({ triage, screen: 'directory' })}
-      onExit={() => update({ screen: 'language' })}
+      onExit={() => update({ screen: 'home' })}
       onOpenAI={() => update({ screen: 'ai' })}
       onOpenCentres={() => update({ screen: 'directory' })}
     />

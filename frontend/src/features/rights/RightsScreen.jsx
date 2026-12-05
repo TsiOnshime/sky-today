@@ -1,7 +1,6 @@
 // Owner: Venusia. Text lives in locale files, sources and reviewers in data/rights.json.
 import { useState } from 'react';
 import { useSession } from '../../app/session.jsx';
-import AudioButton from '../../components/AudioButton.jsx';
 import { Badge, Banner, Button, CallButton } from '../../components/ui.jsx';
 import directory from '../../data/directory.json';
 import cards from '../../data/rights.json';
@@ -30,7 +29,6 @@ export default function RightsScreen() {
         </nav>
         <article className="card stack">
           <h2>{tr(`rights.${card.id}.title`)}</h2>
-          <AudioButton k={`rights.${card.id}.body`} />
           <p>{tr(`rights.${card.id}.body`)}</p>
           <Banner>{tr('rights.note')}</Banner>
           <p className="small muted">

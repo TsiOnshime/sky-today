@@ -116,7 +116,7 @@
       "one_stop_centre"
     ],
     "region": "Addis Ababa",
-    "address": "SYNTHETIC address, Addis Ababa",
+    "address": "SYNTHETIC address near Meskel Square, Addis Ababa",
     "hours": {
       "open": "00:00",
       "close": "24:00"
@@ -140,7 +140,7 @@
       "legal_aid"
     ],
     "region": "Addis Ababa",
-    "address": "SYNTHETIC address, Addis Ababa",
+    "address": "SYNTHETIC address near Piazza, Addis Ababa",
     "hours": {
       "open": "08:30",
       "close": "17:30"
@@ -165,7 +165,7 @@
       "child_protection"
     ],
     "region": "Addis Ababa",
-    "address": "SYNTHETIC address, Addis Ababa",
+    "address": "SYNTHETIC address near Mexico Square, Addis Ababa",
     "hours": {
       "open": "08:30",
       "close": "17:30"
@@ -191,7 +191,7 @@
       "child_protection"
     ],
     "region": "Addis Ababa",
-    "address": "SYNTHETIC address, Addis Ababa",
+    "address": "SYNTHETIC address near Megenagna, Addis Ababa",
     "hours": {
       "open": "00:00",
       "close": "24:00"
@@ -216,7 +216,7 @@
       "one_stop_centre"
     ],
     "region": "Oromia",
-    "address": "SYNTHETIC address, Oromia",
+    "address": "SYNTHETIC address near Adama, Oromia",
     "hours": {
       "open": "00:00",
       "close": "24:00"
@@ -240,7 +240,7 @@
       "legal_aid"
     ],
     "region": "Oromia",
-    "address": "SYNTHETIC address, Oromia",
+    "address": "SYNTHETIC address near Bishoftu, Oromia",
     "hours": {
       "open": "08:30",
       "close": "17:30"
@@ -265,7 +265,7 @@
       "child_protection"
     ],
     "region": "Oromia",
-    "address": "SYNTHETIC address, Oromia",
+    "address": "SYNTHETIC address near Jimma, Oromia",
     "hours": {
       "open": "08:30",
       "close": "17:30"
@@ -291,7 +291,7 @@
       "child_protection"
     ],
     "region": "Oromia",
-    "address": "SYNTHETIC address, Oromia",
+    "address": "SYNTHETIC address near Shashamane, Oromia",
     "hours": {
       "open": "00:00",
       "close": "24:00"

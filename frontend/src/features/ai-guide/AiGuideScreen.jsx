@@ -1,7 +1,6 @@
 // Owner: Meron. Optional helper. Typed text stays in this component only and is cleared on send.
 import { useEffect, useRef, useState } from 'react';
 import { useSession } from '../../app/session.jsx';
-import AudioButton from '../../components/AudioButton.jsx';
 import { Badge, Banner, Button, Check } from '../../components/ui.jsx';
 import dangerData from '../../data/danger.json';
 import { aiAllowed, askAssist } from '../../lib/assist.js';
@@ -58,7 +57,6 @@ export default function AiGuideScreen() {
       {allowed && (
         <>
           <Banner tone="warning">{tr('ai.disclosure')}</Banner>
-          <AudioButton k="ai.disclosure" />
           <Check label={tr('consent.ai')} checked={session.consent.ai}
             onChange={(ai) => {
               if (!ai) { request.current?.abort(); request.current = null; setText(''); setStatus('idle'); }

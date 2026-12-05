@@ -1,6 +1,7 @@
-import { tx as t } from './tx';
+import { useTx } from './tx';
 
 export function CallButton({ number, labelKey, noteKey, emergency }) {
+  const t = useTx();
   return (
     <a className={`btn ${emergency ? 'btn--emergency' : 'btn--primary'}`} href={`tel:${number}`}>
       <span>{t(labelKey)} {number}</span>
@@ -10,6 +11,7 @@ export function CallButton({ number, labelKey, noteKey, emergency }) {
 }
 
 export function CallWarning() {
+  const t = useTx();
   return (
     <div className="tri__warn" role="note">
       <strong>{t('warning.call.title')}</strong>

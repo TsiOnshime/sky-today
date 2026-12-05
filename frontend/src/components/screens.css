@@ -9,7 +9,6 @@ main.sk h2 { font-size: 22px; line-height: 30px; }
 
 .screen-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); }
 .screen-tools { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-left: auto; }
-.screen-tools > button:first-child { background: var(--info); }
 .screen-tools svg { color: var(--primary); }
 .actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
