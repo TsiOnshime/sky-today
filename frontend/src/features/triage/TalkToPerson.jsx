@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { tx as t } from './tx';
+import { useTx } from './tx';
 import { CallButton, CallWarning } from './CallLink';
 
 export default function TalkToPerson({ onBack, onOpenCentres }) {
+  const t = useTx();
   const head = useRef(null);
   useEffect(() => { head.current?.focus(); }, []);
   return (

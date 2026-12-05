@@ -7,6 +7,7 @@ import weather from "../../data/weather.json";
 import "./decoy.css";
 import { isLocked } from "../../lib/pin.js";
 import PinGate from "./PinGate.jsx";
+import { loadLanguage } from "../../lib/prefs.js";
 
 const ICONS = { sun: Sun, partly: CloudSun, cloud: Cloud, rain: CloudRain };
 const HOLD_MS = 3000;
@@ -143,7 +144,7 @@ export default function DecoyScreen() {
         <PinGate
           language={session.language}
           onClose={() => setPad(false)}
-          onUnlock={() => go("language")}
+          onUnlock={() => go(loadLanguage() ? "home" : "language")}
         />
       )}
     </main>

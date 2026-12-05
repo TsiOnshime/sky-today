@@ -1,6 +1,7 @@
 import { MapPin } from '@phosphor-icons/react';
 import { Badge, Button, CallButton } from '../../components/ui.jsx';
 import { isOpen, isStale } from '../../lib/freshness.js';
+import { mapUrl } from '../../lib/map.js';
 
 export default function ServiceCard({ service, tr, selected, online, onSelect }) {
   const open = isOpen(service.hours);
@@ -32,7 +33,7 @@ export default function ServiceCard({ service, tr, selected, online, onSelect })
         <CallButton phone={service.phone} label={tr('dir.call')} />
         {service.address && online && (
           <a className="btn" target="_blank" rel="noopener noreferrer"
-            href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(service.address)}`}>
+            href={mapUrl(service.address)}>
             <MapPin size={24} aria-hidden="true" /> {tr('dir.directions')}
           </a>
         )}

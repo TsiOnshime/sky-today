@@ -1,7 +1,6 @@
 // Owner: Venusia.
 import { SignOut } from '@phosphor-icons/react';
 import { useSession } from '../../app/session.jsx';
-import AudioButton from '../../components/AudioButton.jsx';
 import { Badge, Banner, Button, CallButton } from '../../components/ui.jsx';
 import directory from '../../data/directory.json';
 import rules from '../../data/rules.json';
@@ -15,7 +14,6 @@ export default function ClosingScreen() {
   return (
     <main className="stack narrow">
       <h1>{tr('closing.title')}</h1>
-      <AudioButton k="closing.body" />
       <p>{tr('closing.body')}</p>
       <Banner tone="warning">{tr('danger.history')}</Banner>
       {helplines.map((h) => (

@@ -58,7 +58,7 @@ export default function SummaryBuilder({
           <h1>{tr("summary.build.title")}</h1>
           <p className="muted">{tr("summary.build.intro")} · SYNTHETIC</p>
         </div>
-        <ScreenTools audio="summary.build.intro" />
+        <ScreenTools />
       </div>
       <div className="two-col two-col-main">
         <div className="stack">

@@ -4,7 +4,7 @@ export const LANGUAGES = [
   { code: 'om', name: 'Afaan Oromoo' },
   { code: 'ti', name: 'ትግርኛ' },
 ];
-export const REQUIRED_PREFIXES = ['language.', 'safety.', 'triage.', 'danger.', 'consent.', 'help.', 'audio.'];
+export const REQUIRED_PREFIXES = ['language.', 'safety.', 'triage.', 'danger.', 'consent.', 'help.'];
 
 export const requiredKeys = (english) => Object.keys(english).filter((k) => REQUIRED_PREFIXES.some((p) => k.startsWith(p)));
 

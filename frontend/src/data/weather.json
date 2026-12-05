@@ -129,6 +129,27 @@
       "partly": "በከፊል ደመናማ",
       "cloud": "ደመናማ",
       "rain": "ዝናብ"
+    },
+    "om": {
+      "brand": "Sky Today",
+      "today": "Har'a",
+      "week": "Guyyaa 7",
+      "city": "Finfinnee",
+      "label": "Ragaa SYNTHETIC",
+      "condition": "Gartokkoon duumessa",
+      "feels": "Kan dhaga'amu",
+      "hourly": "Sa'aatiidhaan",
+      "humidity": "Jiidha",
+      "wind": "Bubbee",
+      "sunrise": "Ba'iisa aduu",
+      "sunset": "Lixa aduu",
+      "high": "Ol aanaa",
+      "low": "Gad aanaa",
+      "now": "Amma",
+      "sun": "Aduu",
+      "partly": "Gartokkoon duumessa",
+      "cloud": "Duumessa",
+      "rain": "Rooba"
     }
   }
 }
