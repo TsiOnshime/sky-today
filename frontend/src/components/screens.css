@@ -1,0 +1,38 @@
+/* Anansi's screens, using the Stitch type scale. "main.sk" outranks styles.css, which loads later. */
+main.sk { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-3); max-width: 1120px; }
+main.sk.page { max-width: 640px; padding: var(--space-3) var(--space-2); }
+main.sk button, main.sk .btn { gap: 6px; padding: var(--space-1) var(--space-2); font-size: 14px; line-height: 20px; }
+main.sk .actions .btn-primary { padding: 10px var(--space-3); font-size: 18px; line-height: 26px; }
+main.sk p { font-size: 18px; line-height: 28px; }
+main.sk p.small, main.sk .small { font-size: 14px; line-height: 20px; }
+main.sk h2 { font-size: 22px; line-height: 30px; }
+
+.screen-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.screen-tools { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-left: auto; }
+.screen-tools > button:first-child { background: var(--info); }
+.screen-tools svg { color: var(--primary); }
+.actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+main.sk .links button { border: 0; background: none; color: var(--primary); text-decoration: underline; }
+
+main.sk .banner { align-items: center; padding: var(--space-1) var(--space-2); border-radius: var(--radius); }
+main.sk .banner.banner-large { align-items: flex-start; padding: var(--space-2); border: 1px solid var(--divider); }
+.toggles { display: flex; flex-direction: column; gap: var(--space-1); }
+main.sk .toggle.card { flex-direction: row-reverse; justify-content: space-between; align-items: center; border-color: var(--outline); padding: var(--space-2); }
+main.sk .toggle-title { font-size: 18px; line-height: 26px; }
+main.sk .toggle-body { gap: 2px; }
+main.sk .toggle-state { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+main.sk .warning-box { display: flex; gap: var(--space-1); align-items: flex-start; padding: var(--space-3); border: 1px solid var(--outline); border-radius: var(--radius-lg); background: var(--warning); color: var(--on-warning); }
+.warning-box p { margin-top: 4px; }
+main.sk .note-box { display: flex; gap: var(--space-1); align-items: flex-start; padding: var(--space-3); }
+.note-box svg { color: var(--primary); }
+
+.fields { margin: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.fields dt { font-size: 14px; line-height: 20px; color: var(--text-muted); }
+.fields dd { margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; overflow-wrap: anywhere; }
+.fields.divided { gap: var(--space-2); }
+.fields.divided > div { border-bottom: 1px solid var(--divider); padding-bottom: var(--space-1); }
+.fields.large dd { font-size: 22px; line-height: 30px; }
+
+@media (max-width: 480px) { main.sk { padding: var(--space-3) var(--space-2); } main.sk .warning-box { flex-direction: column; padding: var(--space-2); } }

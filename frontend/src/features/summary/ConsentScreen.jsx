@@ -2,8 +2,9 @@
 import { useSession } from "../../app/session.jsx";
 import { t } from "../../lib/i18n.js";
 import { CONSENT_CHOICES, nextAfterConsent } from "../../lib/consent.js";
-import { Banner, Button } from "../../components/ui.jsx";
-import AudioButton from "../../components/AudioButton.jsx";
+import { Button } from "../../components/ui.jsx";
+import { ArrowLeft, ArrowRight, Info } from "@phosphor-icons/react";
+import ScreenTools from "../../components/ScreenTools.jsx";
 import { ConsentToggle } from "../../components/Consent.jsx";
 
 export default function ConsentScreen({ onContinue, onPrivacy }) {
@@ -14,15 +15,19 @@ export default function ConsentScreen({ onContinue, onPrivacy }) {
   const handleContinue = () => (goesOn ? onContinue() : go("directory"));
 
   return (
-    <main className="narrow stack">
+    <main className="sk page">
+      <div className="screen-head">
+        <span className="small muted">SYNTHETIC</span>
+        <ScreenTools audio="consent.all" />
+      </div>
       <h1>{tr("consent.title")}</h1>
-      <p>{tr("consent.intro")}</p>
       {/* The refusal note is always shown (spec Appendix B). */}
-      <Banner tone="info">{tr("consent.refusal")}</Banner>
-      <div>
-        <AudioButton k="consent.refusal" />
+      <div className="banner banner-info banner-large">
+        <Info size={28} aria-hidden="true" />
+        <p>{tr("consent.refusal")}</p>
       </div>
 
+      <div className="toggles">
       {CONSENT_CHOICES.map((choice) => (
         <ConsentToggle
           key={choice}
@@ -30,14 +35,17 @@ export default function ConsentScreen({ onContinue, onPrivacy }) {
           note={choice === "callback" ? tr("consent.callback.note") : undefined}
         />
       ))}
-
-      <div className="row">
-        <Button variant="primary" onClick={handleContinue}>
-          {tr(goesOn ? "consent.continue" : "consent.continueWithout")}
-        </Button>
-        <Button onClick={() => go("directory")}>{tr("consent.back")}</Button>
       </div>
-      <div className="row">
+
+      <div className="actions">
+        <Button onClick={() => go("directory")}>
+          <ArrowLeft size={24} aria-hidden="true" /> {tr("consent.back")}
+        </Button>
+        <Button variant="primary" onClick={handleContinue}>
+          {tr(goesOn ? "consent.continue" : "consent.continueWithout")} <ArrowRight size={24} aria-hidden="true" />
+        </Button>
+      </div>
+      <div className="links">
         <Button onClick={() => go("rights")}>{tr("consent.rights")}</Button>
         <Button onClick={onPrivacy}>{tr("consent.privacyLink")}</Button>
       </div>

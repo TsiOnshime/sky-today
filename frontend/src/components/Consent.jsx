@@ -20,7 +20,7 @@ export function ConsentToggle({ choice, note }) {
   const tr = (key) => t(session.language, key);
   const [granted, setGranted] = useConsent(choice);
   return (
-    <div className="stack">
+    <div>
       <Toggle
         id={`consent-${choice}`}
         label={tr(`consent.${choice}.title`)}
@@ -31,9 +31,6 @@ export function ConsentToggle({ choice, note }) {
         onLabel={tr("consent.on")}
         offLabel={tr("consent.off")}
       />
-      <div>
-        <AudioButton k={`consent.${choice}`} />
-      </div>
     </div>
   );
 }
@@ -48,6 +45,9 @@ export function ConsentGate({ choice, children }) {
     <div className="stack">
       <Banner tone="info">{t(session.language, "consent.gate")}</Banner>
       <ConsentToggle choice={choice} />
+      <div>
+        <AudioButton k={`consent.${choice}`} />
+      </div>
     </div>
   );
 }

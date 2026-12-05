@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useSession } from "../../app/session.jsx";
 import { t } from "../../lib/i18n.js";
 import { LANGUAGES } from "../../lib/languages.js";
-import { initialSummary, summaryLines } from "../../lib/summary.js";
+import { initialSummary, summaryRows } from "../../lib/summary.js";
 import ConsentScreen from "./ConsentScreen.jsx";
 import PrivacyNotice from "./PrivacyNotice.jsx";
 import ScreenshotWarning from "./ScreenshotWarning.jsx";
@@ -18,7 +18,7 @@ export default function SummaryScreen() {
   const { session } = useSession();
   const [step, setStep] = useState("consent"); // consent | privacy | build | warning | card
   const [form, setForm] = useState(() => initialSummary(session));
-  const lines = summaryLines(form, (key) => t(session.language, key), languageNames);
+  const rows = summaryRows(form, (key) => t(session.language, key), languageNames);
 
   if (step === "privacy") {
     return <PrivacyNotice onBack={() => setStep("consent")} />;
@@ -37,7 +37,7 @@ export default function SummaryScreen() {
       <SummaryBuilder
         form={form}
         onChange={setForm}
-        lines={lines}
+        rows={rows}
         onBack={() => setStep("consent")}
         onNext={() => setStep("warning")}
       />
@@ -46,5 +46,5 @@ export default function SummaryScreen() {
   if (step === "warning") {
     return <ScreenshotWarning onBack={() => setStep("build")} onShow={() => setStep("card")} />;
   }
-  return <SummaryCard lines={lines} onEdit={() => setStep("build")} />;
+  return <SummaryCard rows={rows} onEdit={() => setStep("build")} />;
 }
