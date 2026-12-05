@@ -1,0 +1,182 @@
+{
+  "normalize": {
+    "ሐ": "ሀ",
+    "ሑ": "ሁ",
+    "ሒ": "ሂ",
+    "ሓ": "ሀ",
+    "ሔ": "ሄ",
+    "ሕ": "ህ",
+    "ሖ": "ሆ",
+    "ኀ": "ሀ",
+    "ኁ": "ሁ",
+    "ኂ": "ሂ",
+    "ኃ": "ሀ",
+    "ኄ": "ሄ",
+    "ኅ": "ህ",
+    "ኆ": "ሆ",
+    "ሠ": "ሰ",
+    "ሡ": "ሱ",
+    "ሢ": "ሲ",
+    "ሣ": "ሳ",
+    "ሤ": "ሴ",
+    "ሥ": "ስ",
+    "ሦ": "ሶ",
+    "ዐ": "አ",
+    "ዑ": "ኡ",
+    "ዒ": "ኢ",
+    "ዓ": "አ",
+    "ዔ": "ኤ",
+    "ዕ": "እ",
+    "ዖ": "ኦ",
+    "ፀ": "ጸ",
+    "ፁ": "ጹ",
+    "ፂ": "ጺ",
+    "ፃ": "ጻ",
+    "ፄ": "ጼ",
+    "ፅ": "ጽ",
+    "ፆ": "ጾ",
+    "ሃ": "ሀ",
+    "ኣ": "አ",
+    "’": "'"
+  },
+  "languages": {
+    "en": {
+      "match": "word",
+      "reviewedBy": "",
+      "status": "English draft",
+      "categories": {
+        "physical_threat": [
+          "kill me",
+          "kill us",
+          "going to kill",
+          "threatened to kill",
+          "kill",
+          "beating me",
+          "hitting me",
+          "choking me",
+          "strangling me",
+          "hurting me",
+          "attacking me"
+        ],
+        "weapon": [
+          "knife",
+          "gun",
+          "machete",
+          "axe",
+          "pistol",
+          "weapon"
+        ],
+        "locked_in": [
+          "locked in",
+          "locked me",
+          "cannot get out",
+          "can't get out",
+          "won't let me leave",
+          "not letting me leave",
+          "tied me"
+        ],
+        "child_at_risk": [
+          "hurting my child",
+          "beating my child",
+          "hitting my child",
+          "hurting my daughter",
+          "hurting my son",
+          "took my child",
+          "cut my daughter",
+          "marry off my daughter"
+        ],
+        "recent_sexual_assault": [
+          "raped",
+          "rape",
+          "forced himself on me",
+          "forced me to have sex",
+          "sexually assaulted"
+        ],
+        "self_harm": [
+          "want to die",
+          "kill myself",
+          "end my life",
+          "suicide",
+          "hurt myself",
+          "do not want to live",
+          "don't want to live"
+        ]
+      }
+    },
+    "am": {
+      "match": "substring",
+      "reviewedBy": "",
+      "status": "Machine draft. Not written or reviewed by a native speaker",
+      "categories": {
+        "physical_threat": [
+          "ሊገድለኝ",
+          "ሊገለኝ",
+          "እገድልሻለሁ",
+          "እየደበደበኝ",
+          "እየመታኝ",
+          "አነቀኝ",
+          "እያነቀኝ"
+        ],
+        "weapon": [
+          "ቢላ",
+          "ሽጉጥ",
+          "ጠመንጃ",
+          "መጥረቢያ",
+          "ገጀራ"
+        ],
+        "locked_in": [
+          "ቆልፎብኝ",
+          "ዘግቶብኝ",
+          "መውጣት አልችልም",
+          "አላስወጣ",
+          "አስሮኛል"
+        ],
+        "child_at_risk": [
+          "ልጄን እየመታ",
+          "ልጄን እየደበደበ",
+          "ልጄን ወሰደ",
+          "ልጄን ሊድር",
+          "ልጄን ሊገርዝ"
+        ],
+        "recent_sexual_assault": [
+          "ደፈረኝ",
+          "ተደፈርኩ",
+          "አስገድዶ"
+        ],
+        "self_harm": [
+          "መሞት እፈልጋለሁ",
+          "ራሴን ማጥፋት",
+          "ራሴን ልገድል",
+          "መኖር አልፈልግም",
+          "ራሴን መጉዳት"
+        ]
+      }
+    },
+    "om": {
+      "match": "substring",
+      "reviewedBy": "",
+      "status": "Empty. Needs a native speaker",
+      "categories": {
+        "physical_threat": [],
+        "weapon": [],
+        "locked_in": [],
+        "child_at_risk": [],
+        "recent_sexual_assault": [],
+        "self_harm": []
+      }
+    },
+    "ti": {
+      "match": "substring",
+      "reviewedBy": "",
+      "status": "Empty. Needs a native speaker",
+      "categories": {
+        "physical_threat": [],
+        "weapon": [],
+        "locked_in": [],
+        "child_at_risk": [],
+        "recent_sexual_assault": [],
+        "self_harm": []
+      }
+    }
+  }
+}
