@@ -1,0 +1,15 @@
+{
+  "en": {
+    "pinSet": "Set a code",
+    "pinConfirm": "Confirm the code",
+    "pinEnter": "Enter code",
+    "pinHint": "Type 4 to 6 numbers to continue.",
+    "pinClear": "Clear",
+    "pinBack": "Back",
+    "pinCancel": "Cancel",
+    "pinContinue": "Continue",
+    "pinDigits": "numbers entered",
+    "pinMismatch": "The codes do not match. Try again.",
+    "pinFail": "The code could not be saved on this device."
+  }
+}
