@@ -1,0 +1,6 @@
+.safety-bar { flex-direction: column; align-items: stretch; }
+.safety-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-1); }
+.safety-top span { flex: 1; min-width: 0; align-self: center; }
+.safety-exit { flex-shrink: 0; max-width: 60%; background: var(--text); border-color: var(--text); color: var(--surface); touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.safety-exit:hover { background: var(--primary-pressed); }
+.safety-confirm { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-2); border: 2px solid var(--outline); border-radius: var(--radius-lg); background: var(--warning); color: var(--on-warning); }
