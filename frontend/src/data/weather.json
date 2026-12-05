@@ -1,0 +1,134 @@
+{
+  "current": {
+    "temp": 21,
+    "feels": 20,
+    "sky": "partly",
+    "humidity": 52,
+    "wind": "11 km/h",
+    "sunrise": "06:24",
+    "sunset": "18:07"
+  },
+  "hourly": [
+    {
+      "time": "now",
+      "temp": 21,
+      "sky": "partly"
+    },
+    {
+      "time": "13:00",
+      "temp": 22,
+      "sky": "sun"
+    },
+    {
+      "time": "14:00",
+      "temp": 23,
+      "sky": "sun"
+    },
+    {
+      "time": "15:00",
+      "temp": 22,
+      "sky": "partly"
+    },
+    {
+      "time": "16:00",
+      "temp": 21,
+      "sky": "cloud"
+    },
+    {
+      "time": "17:00",
+      "temp": 19,
+      "sky": "cloud"
+    },
+    {
+      "time": "18:00",
+      "temp": 17,
+      "sky": "rain"
+    },
+    {
+      "time": "19:00",
+      "temp": 16,
+      "sky": "rain"
+    }
+  ],
+  "week": [
+    {
+      "high": 23,
+      "low": 11,
+      "sky": "partly"
+    },
+    {
+      "high": 24,
+      "low": 10,
+      "sky": "sun"
+    },
+    {
+      "high": 22,
+      "low": 12,
+      "sky": "cloud"
+    },
+    {
+      "high": 20,
+      "low": 12,
+      "sky": "rain"
+    },
+    {
+      "high": 21,
+      "low": 11,
+      "sky": "partly"
+    },
+    {
+      "high": 23,
+      "low": 10,
+      "sky": "sun"
+    },
+    {
+      "high": 24,
+      "low": 11,
+      "sky": "sun"
+    }
+  ],
+  "text": {
+    "en": {
+      "brand": "Sky Today",
+      "today": "Today",
+      "week": "7 days",
+      "city": "Addis Ababa",
+      "label": "SYNTHETIC data",
+      "condition": "Partly cloudy",
+      "feels": "Feels like",
+      "hourly": "Hourly",
+      "humidity": "Humidity",
+      "wind": "Wind",
+      "sunrise": "Sunrise",
+      "sunset": "Sunset",
+      "high": "High",
+      "low": "Low",
+      "now": "Now",
+      "sun": "Sunny",
+      "partly": "Partly cloudy",
+      "cloud": "Cloudy",
+      "rain": "Rain"
+    },
+    "am": {
+      "brand": "Sky Today",
+      "today": "ዛሬ",
+      "week": "7 ቀናት",
+      "city": "አዲስ አበባ",
+      "label": "SYNTHETIC መረጃ",
+      "condition": "በከፊል ደመናማ",
+      "feels": "የሚሰማው",
+      "hourly": "በየሰዓቱ",
+      "humidity": "እርጥበት",
+      "wind": "ነፋስ",
+      "sunrise": "ፀሐይ መውጫ",
+      "sunset": "ፀሐይ መጥለቂያ",
+      "high": "ከፍተኛ",
+      "low": "ዝቅተኛ",
+      "now": "አሁን",
+      "sun": "ፀሐያማ",
+      "partly": "በከፊል ደመናማ",
+      "cloud": "ደመናማ",
+      "rain": "ዝናብ"
+    }
+  }
+}
